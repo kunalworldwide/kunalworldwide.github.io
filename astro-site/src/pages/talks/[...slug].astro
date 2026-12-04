@@ -89,7 +89,7 @@ const formattedDate = talk.data.date.toLocaleDateString('en-US', {
           )}
           {talk.data.event && (
             <a
-              href={talk.data.event}
+              href={talk.data.eventLink || talk.data.event}
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-600 text-slate-300 font-medium hover:border-blue-500 transition-colors"
