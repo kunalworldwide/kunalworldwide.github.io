@@ -6,7 +6,7 @@ location: "Chennai, India"
 venue: "Hexaware Technologies, Siruseri"
 event: "SREday Chennai 2026 Q4"
 eventLink: "https://sreday.com/2026-chennai-q4/"
-slides: "/talks/stop-paying-frontier-prices-for-lookup-work.html"
+slides: "/sreday-chennai.html"
 categories: [AI, FinOps, LLM, DevOps, SRE, Platform Engineering, Open Source, Cloud Cost]
 ---
 
