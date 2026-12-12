@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import AgentCard from '../../components/agents/AgentCard.astro';
+
+const [agents, talks] = await Promise.all([getCollection('agents'), getCollection('talks')]);
+const sortedAgents = agents.sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.date.valueOf() - a.data.date.valueOf());
+const talkFor = (agent: (typeof agents)[number]) => agent.data.talk ? talks.find((talk) => talk.id === agent.data.talk) : undefined;
+for (const agent of agents) {
+  if (agent.data.talk && !talkFor(agent)) throw new Error(`Unknown talk reference in agents/${agent.id}: ${agent.data.talk}`);
+}
+---
+<Page title="Agentic work" description="AI agent talks, workshops, live links and demos from Kunal Das: Kimchi, MCP, multi-agent systems, governance and cost-aware inference.">
+  <section class="container-site pt-32 pb-16 md:pt-40">
+    <SectionHeader heading="h1" eyebrow={`${agents.length} projects, workshops and sessions`} title="Agents that ship, not just demos." description="The practical side of my AI work: reasoning loops, MCP infrastructure, model routing, governance and the operating costs that appear after the demo." />
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {sortedAgents.map((agent) => <div class="reveal"><AgentCard agent={agent} talk={talkFor(agent)} /></div>)}
+    </div>
+  </section>
+</Page>

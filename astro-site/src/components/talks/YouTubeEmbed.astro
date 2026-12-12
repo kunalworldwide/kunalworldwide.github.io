@@ -1,0 +1,44 @@
+---
+interface Props { url: string; title: string; }
+const { url, title } = Astro.props;
+let videoId: string | undefined;
+try {
+  const parsed = new URL(url);
+  if (parsed.hostname === 'youtu.be') videoId = parsed.pathname.slice(1).split('/')[0];
+  else if (parsed.hostname.endsWith('youtube.com')) videoId = parsed.searchParams.get('v') || parsed.pathname.match(/\/embed\/([^/]+)/)?.[1];
+} catch {
+  videoId = undefined;
+}
+---
+{videoId ? (
+  <div data-youtube-wrapper={videoId} class="relative aspect-video overflow-hidden rounded-2xl border border-border bg-sage-ink">
+    <button data-youtube={videoId} class="group relative block h-full w-full" aria-label={`Play ${title}`}>
+      <img src={`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`} alt="" class="h-full w-full object-cover opacity-80" loading="lazy" />
+      <span class="absolute inset-0 grid place-items-center">
+        <span class="grid h-16 w-16 place-items-center rounded-full bg-bronze text-sage-ink shadow-[var(--shadow-card)] transition-transform group-hover:scale-105">
+          <svg class="ml-1 h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z" /></svg>
+        </span>
+      </span>
+    </button>
+    <a href={url} target="_blank" rel="noopener noreferrer" class="absolute bottom-3 right-3 rounded-full bg-background/90 px-3 py-1.5 text-sm text-primary">YouTube ↗</a>
+  </div>
+) : (
+  <a href={url} target="_blank" rel="noopener noreferrer" class="inline-flex rounded-full border border-border px-5 py-3 text-primary">Watch the video ↗</a>
+)}
+<script data-astro-rerun>
+  document.querySelectorAll<HTMLButtonElement>('[data-youtube]').forEach((button) => {
+    if (button.dataset.ready) return;
+    button.dataset.ready = 'true';
+    button.addEventListener('click', () => {
+      const wrapper = button.closest<HTMLElement>('[data-youtube-wrapper]');
+      if (!wrapper) return;
+      const iframe = document.createElement('iframe');
+      iframe.className = 'h-full w-full';
+      iframe.title = button.getAttribute('aria-label') || 'YouTube video';
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(button.dataset.youtube || '')}?autoplay=1`;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      wrapper.replaceChildren(iframe);
+    }, { once: true });
+  });
+</script>

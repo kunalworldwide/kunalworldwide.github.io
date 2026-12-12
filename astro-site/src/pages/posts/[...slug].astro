@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import Prose from '../../layouts/Prose.astro';
+import Chip from '../../components/ui/Chip.astro';
+import { formatDate } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { data } = post;
+---
+<Prose title={data.title} description={data.description} image={data.image?.startsWith('/') ? data.image : undefined}>
+  <header class="mb-12">
+    <a href="/posts/" class="text-sm text-primary hover:text-primary-hover">← All writing</a>
+    <h1 class="mt-6 text-4xl font-medium md:text-6xl">{data.title}</h1>
+    <p class="mt-5 text-lg text-muted">{data.description}</p>
+    <div class="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted">
+      <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+      {data.categories.map((category) => <Chip category={category}>{category}</Chip>)}
+    </div>
+  </header>
+  <Content />
+</Prose>

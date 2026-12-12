@@ -1,79 +1,38 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-import TalksContent from '../../components/sections/TalksContent';
+import Page from '../../layouts/Page.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import TalkCard from '../../components/talks/TalkCard.astro';
+import TalkFilters from '../../components/talks/TalkFilters';
+import { locationFor } from '../../lib/talks';
 
-interface Talk {
-  id: string;
-  title: string;
-  description: string;
-  date: string;
-  location: string;
-  venue: string;
-  categories: string[];
-  slides?: string;
-  video?: string;
-  event?: string;
-}
-
-let talks: Talk[] = [];
-
-try {
-  const allTalks = await getCollection('talks');
-  talks = allTalks
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-    .map((talk) => ({
-      id: talk.id,
-      title: talk.data.title,
-      description: talk.data.description,
-      date: talk.data.date.toISOString(),
-      location: talk.data.location,
-      venue: talk.data.venue,
-      categories: talk.data.categories,
-      slides: talk.data.slides,
-      video: talk.data.video,
-      event: talk.data.eventLink || talk.data.event,
-    }));
-} catch {
-  // Collection not yet populated
-}
+const talks = await getCollection('talks');
+const sortedTalks = talks.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+for (const talk of talks) locationFor(talk.data.location);
+const years = [...new Set(talks.map((talk) => String(talk.data.date.getUTCFullYear())))].sort((a, b) => b.localeCompare(a));
+const categories = [...new Set(talks.flatMap((talk) => talk.data.categories))].sort();
+const cities = new Set(talks.map((talk) => locationFor(talk.data.location).name));
+const talkData = sortedTalks.map((talk) => ({
+  id: talk.id,
+  title: talk.data.title,
+  date: talk.data.date.toISOString(),
+  location: talk.data.location,
+  categories: talk.data.categories,
+  ...(talk.data.slides ? { slides: talk.data.slides } : {}),
+  ...(talk.data.video ? { video: talk.data.video } : {}),
+}));
 ---
-
-<BaseLayout title="Talks" description="Conference talks and presentations on DevOps, Kubernetes, Cloud Computing, and more">
-  <!-- Header -->
-  <section class="pt-32 pb-8 px-4 sm:px-6 lg:px-8 animated-gradient text-white">
-    <div class="max-w-7xl mx-auto text-center">
-      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
-        Talks & Presentations
-      </h1>
-      <p class="text-xl opacity-90 max-w-2xl mx-auto">
-        I regularly speak at conferences and meetups about Cloud Computing, DevOps, and emerging technologies
-      </p>
-      <div class="flex justify-center gap-6 mt-6 text-lg">
-        <div class="flex items-center gap-2">
-          <span class="text-3xl font-bold">{talks.length}</span>
-          <span class="opacity-80">Talks</span>
+<Page title="Talks" description={`${talks.length} talks and workshops on Kubernetes, AI infrastructure, platform engineering and FinOps by Kunal Das, across ${cities.size} cities.`}>
+  <section class="container-site pt-32 pb-20 md:pt-40">
+    <SectionHeader heading="h1" eyebrow={`${talks.length} sessions · ${cities.size} cities · ${years[0]} onward`} title="The talks exhibition" description="Conference talks and workshops about real systems, not slideware. Browse the timeline, see where they happened, and open the decks or recordings when available." />
+    <TalkFilters client:load talks={talkData} years={years} categories={categories} />
+    <div id="talk-results" class="talk-results grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-view="grid">
+      {sortedTalks.map((talk) => (
+        <div data-talk-card data-talk-id={talk.id} data-year={talk.data.date.getUTCFullYear()} data-categories={talk.data.categories.join('|')} data-has-slides={Boolean(talk.data.slides).toString()} data-has-video={Boolean(talk.data.video).toString()} class="reveal h-full">
+          <TalkCard talk={talk} />
         </div>
-        <div class="flex items-center gap-2">
-          <span class="text-3xl font-bold">{[...new Set(talks.map(t => t.location))].length}</span>
-          <span class="opacity-80">Cities</span>
-        </div>
-      </div>
+      ))}
     </div>
+    <div id="talk-empty" hidden class="rounded-2xl border border-border bg-surface p-10 text-center text-muted">No sessions match those filters. Try resetting the year or topic.</div>
   </section>
-
-  <!-- Talks Content -->
-  <section class="py-12 px-4 sm:px-6 lg:px-8">
-    {talks.length > 0 ? (
-      <TalksContent talks={talks} client:only="react" />
-    ) : (
-      <div class="max-w-7xl mx-auto text-center py-20">
-        <div class="text-6xl mb-4">🎤</div>
-        <h2 class="text-2xl font-bold mb-2 text-white">No talks yet</h2>
-        <p class="text-slate-400">
-          Check back soon for upcoming presentations!
-        </p>
-      </div>
-    )}
-  </section>
-</BaseLayout>
+</Page>

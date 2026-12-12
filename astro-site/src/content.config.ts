@@ -45,4 +45,20 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { posts, talks, projects };
+const agents = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/agents' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    kind: z.enum(['project', 'workshop', 'talk', 'demo', 'tool']),
+    status: z.enum(['live', 'wip', 'archived']).default('live'),
+    links: z.array(z.object({ label: z.string(), url: z.string().url() })),
+    talk: z.string().optional(),
+    stack: z.array(z.string()),
+    image: z.string().optional(),
+    featured: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, talks, projects, agents };

@@ -139,6 +139,73 @@ a, button, summary {
 .medium-content th { background: var(--color-surface-2); }
 .medium-content hr { margin: 2em 0; border: 0; border-top: 1px solid var(--color-border); }
 
+#talk-results[data-view='map'] { display: none; }
+#talk-results[data-view='timeline'] {
+  position: relative;
+  display: block;
+  margin-left: 0.5rem;
+  border-left: 2px solid var(--color-border);
+  padding-left: 1.75rem;
+}
+#talk-results[data-view='timeline'] > * {
+  position: relative;
+  margin-bottom: 2rem;
+}
+#talk-results[data-view='timeline'] > *::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  left: -2.45rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid var(--color-background);
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+.talk-map-marker > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-cornsilk);
+  border-radius: 50%;
+  font: 600 0.85rem var(--font-sans);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+.talk-map-marker > div::before {
+  content: '';
+  position: absolute;
+}
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+.leaflet-popup-content { margin: 1rem; font: 0.875rem/1.5 var(--font-sans); }
+.leaflet-container a.leaflet-popup-close-button { color: var(--color-muted); }
+.leaflet-container .talk-popup a { color: var(--color-primary); }
+.talk-popup ul { padding-left: 1rem; }
+.talk-popup li { margin-top: 0.35rem; list-style: disc; }
+.leaflet-control-zoom a { color: var(--color-sage-ink) !important; }
+.leaflet-control-attribution { font-size: 0.6rem; }
+.dark .leaflet-container { background: var(--color-sage-ink); }
+
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.reveal, .hero-enter {
+  animation: reveal-up 0.6s ease-out both;
+}
+.hero-enter:nth-of-type(2) { animation-delay: 0.06s; }
+.hero-enter:nth-of-type(3) { animation-delay: 0.12s; }
+.hero-enter:nth-of-type(4) { animation-delay: 0.18s; }
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+
 /* Easter eggs: type 'devops' for CRT mode, 'kubectl' for a glitch. */
 #terminal-overlay.hidden { display: none; }
 #terminal-overlay {

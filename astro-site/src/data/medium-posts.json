@@ -1,0 +1,40 @@
+{
+  "lastUpdated": "2026-12-12T08:37:50.392Z",
+  "posts": [
+    {
+      "title": "How Cast AI Is Saving Your Kubernetes From 2025’s Most Brutal CVE Attacks (Before They Strike)",
+      "url": "https://kunaldaskd.medium.com/how-cast-ai-is-saving-your-kubernetes-from-2025s-most-brutal-cve-attacks-before-they-strike-847b399d337d?source=rss-61c645d6da87------2",
+      "date": "2025-07-22T03:33:32.000Z",
+      "excerpt": "Picture this: It’s 2 AM, and your pager is going off. Another critical vulnerability has been exploited in production. Sound familiar? You’re not alone. Hey there, fellow Kubernetes warrior! 👋 Let me start with a number that’ll probably make your coffee taste bitter: 159 CVEs we…",
+      "image": "https://cdn-images-1.medium.com/max/1024/0*zYBq47EW79yZ5ncM"
+    },
+    {
+      "title": "Azure Container Apps: Your Complete 2025 Guide to Serverless Container Deployment",
+      "url": "https://kunaldaskd.medium.com/azure-container-apps-your-complete-2025-guide-to-serverless-container-deployment-de6ef2ef1f1a?source=rss-61c645d6da87------2",
+      "date": "2025-06-07T16:02:17.000Z",
+      "excerpt": "A comprehensive, hands-on guide to Azure Container Apps, including production best practices, migration strategies, and a real-world demo. Introduction: Why I’m Excited About Azure Container Apps What Makes Azure Container Apps Different From Everything Else Revolutionary Feature…",
+      "image": "https://cdn-images-1.medium.com/max/1024/1*0gtLX28EGPnAMoiX1qfSvQ.png"
+    },
+    {
+      "title": "Comprehensive Guide: Running GPU Workloads on Kubernetes",
+      "url": "https://kunaldaskd.medium.com/comprehensive-guide-running-gpu-workloads-on-kubernetes-af718f6f9cb0?source=rss-61c645d6da87------2",
+      "date": "2025-01-29T12:02:18.000Z",
+      "excerpt": "Deep dive into running and managing GPU workloads on Kubernetes clusters, including setup, optimization, and best practices Architectural Overview GPU (Graphics Processing Unit) computing leverages specialized processors originally designed for rendering graphics to perform paral…",
+      "image": "https://cdn-images-1.medium.com/max/1024/1*AabcpwjV28L9oeVFOR17NA.png"
+    },
+    {
+      "title": "Setting Up a Comprehensive Python Build Validation Pipeline in Azure DevOps",
+      "url": "https://kunaldaskd.medium.com/setting-up-a-comprehensive-python-build-validation-pipeline-in-azure-devops-fa3eef51ccd6?source=rss-61c645d6da87------2",
+      "date": "2024-10-03T16:49:03.000Z",
+      "excerpt": "Hey there, Almost everyone who deploys python code wants to have it thoroughly checked and follow proper standards but sometimes setting up a code quality pipeline in your CI-CD process can be cumbersome due to various reasons. Mainly, You have to setup for each individual pipeli…",
+      "image": "https://cdn-images-1.medium.com/max/1000/0*JyazbS5mBODLoH6n.png"
+    },
+    {
+      "title": "Seamless Integration and Deployment of Azure Data Factory by using Azure DevOps",
+      "url": "https://kunaldaskd.medium.com/seamless-integration-and-deployment-of-azure-data-factory-by-using-azure-devops-775832a94f6e?source=rss-61c645d6da87------2",
+      "date": "2023-11-03T10:59:30.000Z",
+      "excerpt": "Introduction Azure Data Factory (ADF) offers a robust platform for data integration and transformation, and when combined with continuous integration and delivery (CI/CD), it becomes a powerhouse. CI/CD in ADF context is the seamless transition of data pipelines across different…",
+      "image": "https://cdn-images-1.medium.com/max/964/1*z3Maq-fWswhWLoPDNva7fA.gif"
+    }
+  ]
+}

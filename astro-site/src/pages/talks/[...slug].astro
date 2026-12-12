@@ -1,129 +1,55 @@
 ---
 import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import Page from '../../layouts/Page.astro';
+import Button from '../../components/ui/Button.astro';
+import Chip from '../../components/ui/Chip.astro';
+import YouTubeEmbed from '../../components/talks/YouTubeEmbed.astro';
+import { formatDate } from '../../lib/format';
 
 export async function getStaticPaths() {
   const talks = await getCollection('talks');
-  return talks.map((talk) => ({
-    params: { slug: talk.id },
-    props: { talk },
-  }));
+  return talks.map((talk) => ({ params: { slug: talk.id }, props: { talk } }));
 }
-
 const { talk } = Astro.props;
 const { Content } = await render(talk);
-
-const formattedDate = talk.data.date.toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-});
+const talks = await getCollection('talks');
+const byDate = talks.sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+const index = byDate.findIndex((item) => item.id === talk.id);
+const previous = index > 0 ? byDate[index - 1] : undefined;
+const next = index < byDate.length - 1 ? byDate[index + 1] : undefined;
+const related = talk.data.event ? talks.filter((item) => item.id !== talk.id && item.data.event === talk.data.event).slice(0, 3) : [];
 ---
-
-<BaseLayout title={talk.data.title} description={talk.data.description}>
-  <article class="pt-32 pb-16 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-4xl mx-auto">
-      <!-- Header -->
-      <header class="mb-12">
-        <div class="flex flex-wrap gap-2 mb-4">
-          {talk.data.categories.map((category: string) => (
-            <span class="px-3 py-1 text-sm font-medium bg-purple-900/30 text-purple-400 rounded-full">
-              {category}
-            </span>
-          ))}
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4 text-white">
-          {talk.data.title}
-        </h1>
-
-        <p class="text-xl text-slate-400 mb-6">
-          {talk.data.description}
-        </p>
-
-        <div class="flex flex-wrap items-center gap-4 text-slate-400 mb-6">
-          <time datetime={talk.data.date.toISOString()}>
-            {formattedDate}
-          </time>
-          {talk.data.venue && (
-            <>
-              <span>•</span>
-              <span>{talk.data.venue}</span>
-            </>
-          )}
-          {talk.data.location && (
-            <>
-              <span>•</span>
-              <span>📍 {talk.data.location}</span>
-            </>
-          )}
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="flex flex-wrap gap-4">
-          {talk.data.slides && (
-            <a
-              href={talk.data.slides}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors"
-            >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-              </svg>
-              View Slides
-            </a>
-          )}
-          {talk.data.video && (
-            <a
-              href={talk.data.video}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-red-600 text-white font-medium hover:bg-red-700 transition-colors"
-            >
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-              </svg>
-              Watch Video
-            </a>
-          )}
-          {talk.data.event && (
-            <a
-              href={talk.data.eventLink || talk.data.event}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-600 text-slate-300 font-medium hover:border-blue-500 transition-colors"
-            >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-              Event Page
-            </a>
-          )}
-        </div>
-      </header>
-
-      <!-- Content -->
-      <div class="prose prose-lg prose-invert prose-purple max-w-none
-        prose-headings:font-bold prose-headings:tracking-tight
-        prose-a:text-purple-400
-        prose-code:text-purple-400
-        prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-700">
-        <Content />
+<Page title={talk.data.title} description={talk.data.description}>
+  <article class="container-site max-w-5xl pt-32 pb-20 md:pt-40">
+    <a href="/talks/" class="text-sm font-medium text-primary hover:text-primary-hover">← All talks</a>
+    <header class="mb-12 mt-8">
+      <div class="flex flex-wrap gap-2">{talk.data.categories.map((category) => <Chip category={category}>{category}</Chip>)}</div>
+      <h1 class="mt-6 text-4xl font-medium leading-[1.08] md:text-6xl">{talk.data.title}</h1>
+      <p class="mt-6 max-w-3xl text-lg text-muted">{talk.data.description}</p>
+      <dl class="mt-8 grid gap-5 border-y border-border py-6 text-sm md:grid-cols-3">
+        <div><dt class="eyebrow text-xs uppercase tracking-wider text-primary">Date</dt><dd class="mt-1"><time datetime={talk.data.date.toISOString()}>{formatDate(talk.data.date)}</time></dd></div>
+        <div><dt class="eyebrow text-xs uppercase tracking-wider text-primary">Event</dt><dd class="mt-1">{talk.data.event || 'Community session'}</dd></div>
+        <div><dt class="eyebrow text-xs uppercase tracking-wider text-primary">Venue</dt><dd class="mt-1">{talk.data.venue}<br /><span class="text-muted">{talk.data.location}</span></dd></div>
+      </dl>
+      <div class="mt-6 flex flex-wrap gap-3">
+        {talk.data.slides && <Button href={talk.data.slides} external variant="accent">View slides</Button>}
+        {talk.data.eventLink && <Button href={talk.data.eventLink} external variant="ghost">Event page</Button>}
       </div>
+    </header>
 
-      <!-- Back Link -->
-      <div class="mt-16 pt-8 border-t border-slate-700">
-        <a
-          href="/talks"
-          class="inline-flex items-center gap-2 text-purple-400 hover:underline font-medium"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          Back to all talks
-        </a>
-      </div>
+    {talk.data.video && <section class="mb-12" aria-label="Talk recording"><YouTubeEmbed url={talk.data.video} title={talk.data.title} /></section>}
+
+    <div class="medium-content max-w-[70ch]">
+      <Content />
     </div>
+
+    {related.length > 0 && <section class="mt-16 border-t border-border pt-8">
+      <h2 class="text-2xl font-medium">Also from {talk.data.event}</h2>
+      <ul class="mt-4 flex flex-wrap gap-3">{related.map((item) => <li><a href={`/talks/${item.id}/`} class="rounded-full border border-border px-4 py-2 text-sm text-primary hover:bg-surface">{item.data.title}</a></li>)}</ul>
+    </section>}
+    <nav class="mt-16 grid gap-4 border-t border-border pt-8 sm:grid-cols-2" aria-label="Adjacent talks">
+      {previous ? <a href={`/talks/${previous.id}/`} class="text-left group"><span class="eyebrow text-xs uppercase tracking-wider text-muted">← Earlier session</span><span class="mt-2 block font-medium leading-snug group-hover:text-primary">{previous.data.title}</span></a> : <span />}
+      {next ? <a href={`/talks/${next.id}/`} class="text-right sm:ml-auto"><span class="eyebrow text-xs uppercase tracking-wider text-muted">Next session →</span><span class="mt-2 block font-medium leading-snug hover:text-primary">{next.data.title}</span></a> : <span />}
+    </nav>
   </article>
-</BaseLayout>
+</Page>

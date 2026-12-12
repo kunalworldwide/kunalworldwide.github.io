@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CommunityEvents from '../components/sections/CommunityEvents';
+import EventList from '../components/community/EventList.astro';
 import CommunityGallery from '../components/sections/CommunityGallery';
 import { communities } from '../data/communities';
 
@@ -169,7 +169,7 @@ const getSkyline = (city: string) => {
         <h2 class="text-3xl font-bold text-center mb-12 text-white">
           Upcoming <span class="gradient-text">Events</span>
         </h2>
-        <CommunityEvents client:visible />
+        <EventList />
       </div>
 
       <!-- Join CTA -->

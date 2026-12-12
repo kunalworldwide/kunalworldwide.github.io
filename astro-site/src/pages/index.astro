@@ -1,110 +1,113 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/sections/Hero';
-import BentoGrid from '../components/sections/BentoGrid';
-import MediumPosts from '../components/sections/MediumPosts';
-import CommunityEvents from '../components/sections/CommunityEvents';
-import SocialFeed from '../components/sections/SocialFeed';
 import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Hero from '../components/hero/Hero.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import Chip from '../components/ui/Chip.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import TalkCard from '../components/talks/TalkCard.astro';
+import PostCard from '../components/blog/PostCard.astro';
+import AgentCard from '../components/agents/AgentCard.astro';
+import { experience } from '../data/experience';
+import { communities } from '../data/communities';
+import mediumFeed from '../data/medium-posts.json';
+import { formatDate } from '../lib/format';
 
-// Get recent posts
-let recentPosts: Array<{ title: string; slug: string; date: string }> = [];
-try {
-  const posts = await getCollection('posts');
-  recentPosts = posts
-    .filter((post) => !post.data.draft)
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-    .slice(0, 3)
-    .map((post) => ({
-      title: post.data.title,
-      slug: post.id,
-      date: post.data.date.toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-      }),
-    }));
-} catch {
-  // Collections not yet populated
-}
-
-// Get featured project
-let featuredProject: { title: string; description: string; demo?: string } | undefined;
-try {
-  const projects = await getCollection('projects');
-  const featured = projects.find((p) => p.data.featured);
-  if (featured) {
-    featuredProject = {
-      title: featured.data.title,
-      description: featured.data.description,
-      demo: featured.data.demo,
-    };
-  }
-} catch {
-  // Collections not yet populated
-}
+const [talks, posts, agents] = await Promise.all([getCollection('talks'), getCollection('posts'), getCollection('agents')]);
+const sortedTalks = talks.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const talksById = new Map(talks.map((talk) => [talk.id, talk]));
+const nextTalk = [...talks].sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf()).find((talk) => talk.data.date.valueOf() >= Date.now());
+const latestTalk = sortedTalks[0];
+const recentPosts = posts.filter((post) => !post.data.draft).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const featuredAgents = agents.filter((agent) => agent.data.featured).slice(0, 3);
+const currentRole = experience.find((item) => item.current) ?? experience[0];
 ---
+<Page title="Home" description="Kunal Das: Developer Advocate APAC at CAST AI. Kubernetes, cost-aware AI infrastructure, conference talks, workshops and technical writing from Bengaluru.">
+  <Hero talkCount={talks.length} />
 
-<BaseLayout title="Home" description="Kunal Das is a Developer Advocate and Cloud Native Consultant specializing in Kubernetes cost optimization and CNCF community leadership across APAC. 8+ years experience, 25+ conference talks.">
-  <Hero client:load />
-  <BentoGrid client:visible recentPosts={recentPosts} featuredProject={featuredProject} />
-
-  <!-- Medium Posts Section -->
-  <section class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-900/50">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-white">
-          Latest <span class="gradient-text">Blog Posts</span>
-        </h2>
-        <p class="text-lg text-slate-300">
-          Technical articles and tutorials on DevOps, Cloud, and Kubernetes
-        </p>
+  <section class="border-b border-border bg-surface-2">
+    <div class="container-site grid gap-8 py-10 md:grid-cols-2 lg:grid-cols-3">
+      <div>
+        <p class="eyebrow text-xs uppercase tracking-widest text-primary">Now</p>
+        <h2 class="mt-2 text-2xl font-medium">{currentRole.role}</h2>
+        <p class="mt-1 text-sm text-muted">{currentRole.company} · {currentRole.location}</p>
       </div>
-      <MediumPosts client:visible limit={3} showViewMore={true} />
-    </div>
-  </section>
-
-  <!-- Community Events -->
-  <section class="py-16 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-white">
-          Upcoming <span class="gradient-text">Events</span>
-        </h2>
-        <p class="text-lg text-slate-300">
-          Join me at these community meetups and conferences
-        </p>
+      <div>
+        <p class="eyebrow text-xs uppercase tracking-widest text-primary">{nextTalk ? 'Up next' : 'Latest session'}</p>
+        <a href={`/talks/${(nextTalk ?? latestTalk).id}/`} class="mt-2 block text-2xl font-medium leading-snug hover:text-primary">{(nextTalk ?? latestTalk).data.title}</a>
+        <p class="mt-1 text-sm text-muted">{formatDate((nextTalk ?? latestTalk).data.date)} · {(nextTalk ?? latestTalk).data.location}</p>
       </div>
-      <CommunityEvents client:visible />
-    </div>
-  </section>
-
-  <!-- Social Feed -->
-  <SocialFeed client:visible />
-
-  <!-- CTA Section -->
-  <section class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900">
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-3xl sm:text-4xl font-bold mb-6 text-white">
-        Let's Build Something <span class="gradient-text">Amazing</span> Together
-      </h2>
-      <p class="text-lg text-slate-300 mb-8">
-        Whether you need help with cloud architecture, DevOps practices, or just want to chat about tech, I'm always open to connecting.
-      </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a
-          href="/contact"
-          class="px-8 py-4 rounded-xl gradient-bg text-white font-semibold text-lg hover:opacity-90 transition-opacity shadow-lg"
-        >
-          Get in Touch
-        </a>
-        <a
-          href="/talks"
-          class="px-8 py-4 rounded-xl bg-slate-800 text-white font-semibold text-lg hover:bg-slate-700 transition-colors border border-slate-600 shadow-lg"
-        >
-          Watch My Talks
-        </a>
+      <div class="grid grid-cols-3 gap-3">
+        <div><p class="font-display text-4xl text-primary">{talks.length}</p><p class="mt-1 text-xs text-muted">sessions</p></div>
+        <div><p class="font-display text-4xl text-primary">{communities.length}</p><p class="mt-1 text-xs text-muted">communities</p></div>
+        <div><p class="font-display text-4xl text-primary">2017</p><p class="mt-1 text-xs text-muted">started in tech</p></div>
       </div>
     </div>
   </section>
-</BaseLayout>
+
+  <section class="container-site py-24 md:py-32">
+    <div class="reveal flex flex-wrap items-end justify-between gap-5">
+      <SectionHeader eyebrow="Agentic work" title="Build with agents. Measure the work." description="Workshops, infrastructure patterns and model-routing sessions. The emphasis is what survives production." />
+      <Button href="/agents/" variant="ghost">All agentic work</Button>
+    </div>
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {featuredAgents.map((agent) => <div class="reveal h-full"><AgentCard agent={agent} talk={talksById.get(agent.data.talk ?? '')} /></div>)}
+    </div>
+  </section>
+
+  <section class="border-y border-border bg-surface-2">
+    <div class="container-site py-24 md:py-32">
+      <div class="reveal flex flex-wrap items-end justify-between gap-5">
+        <SectionHeader eyebrow={`Talks · ${talks.length} sessions`} title="From the stage and the terminal." description="Real deployment stories, failure modes, live demos and practical FinOps. Mostly India, with stops further abroad." />
+        <Button href="/talks/" variant="ghost">All talks</Button>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {sortedTalks.slice(0, 6).map((talk) => <div class="reveal h-full"><TalkCard talk={talk} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site py-24 md:py-32">
+    <div class="reveal flex flex-wrap items-end justify-between gap-5">
+      <SectionHeader eyebrow="Writing" title="Notes you can run." description="Implementation guides from the site, plus the latest articles on Medium. No feed calls in your browser." />
+      <Button href="/posts/" variant="ghost">Read the blog</Button>
+    </div>
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {recentPosts.slice(0, 3).map((post) => <div class="reveal h-full"><PostCard title={post.data.title} description={post.data.description} date={post.data.date} categories={post.data.categories} href={`/posts/${post.id}/`} /></div>)}
+      {mediumFeed.posts.slice(0, 3).map((post) => <div class="reveal h-full"><PostCard title={post.title} description={post.excerpt} date={post.date} href={post.url} external /></div>)}
+    </div>
+  </section>
+
+  <section class="border-y border-border bg-surface-2">
+    <div class="container-site py-24 md:py-32">
+      <div class="reveal flex flex-wrap items-end justify-between gap-5">
+        <SectionHeader eyebrow="Community" title="The fastest way to learn is with people." description={`I help build ${communities.length} communities across India, from city meetups to a full conference. Talks are good. Showing up together is better.`} />
+        <Button href="/communities/" variant="ghost">Get involved</Button>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {communities.map((community) => (
+          <div class="reveal h-full">
+            <Card class="h-full">
+              <p class="eyebrow text-xs font-medium uppercase tracking-widest text-primary">{community.city} · {community.role}</p>
+              <h3 class="mt-3 text-2xl font-medium">{community.name}</h3>
+              {community.members && <p class="mt-3 font-display text-3xl text-primary">{community.members}<span class="ml-2 font-sans text-sm text-muted">members</span></p>}
+              <div class="mt-5 flex flex-wrap gap-2">{community.links.map((link) => <Chip>{link.label}</Chip>)}</div>
+            </Card>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site py-20 md:py-24">
+    <div class="reveal flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-xs uppercase tracking-widest text-primary">Have something in mind?</p>
+        <h2 class="mt-3 text-4xl font-medium md:text-5xl">Bring the hard problem.</h2>
+        <p class="mt-4 text-muted">Cloud architecture, Kubernetes, inference cost governance, or a talk for your community.</p>
+      </div>
+      <Button href="/contact/" variant="accent">Get in touch</Button>
+    </div>
+  </section>
+</Page>
