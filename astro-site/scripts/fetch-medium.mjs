@@ -81,8 +81,12 @@ try {
   const posts = normalized.map(toPost).filter(Boolean).slice(0, 50);
   if (posts.length === 0) throw new Error('Medium RSS contained no usable posts');
 
-  await writeFile(OUTPUT, `${JSON.stringify({ lastUpdated: new Date().toISOString(), posts }, null, 2)}\n`);
-  console.log(`Cached ${posts.length} Medium posts.`);
+  if (JSON.stringify(previous.posts ?? []) !== JSON.stringify(posts)) {
+    await writeFile(OUTPUT, `${JSON.stringify({ lastUpdated: new Date().toISOString(), posts }, null, 2)}\n`);
+    console.log(`Updated ${posts.length} cached Medium posts.`);
+  } else {
+    console.log(`${posts.length} cached Medium posts are unchanged.`);
+  }
 } catch (error) {
   const cached = Array.isArray(previous.posts) ? previous.posts.length : 0;
   console.warn(`Medium RSS unavailable; keeping ${cached} cached posts. ${error.message}`);
