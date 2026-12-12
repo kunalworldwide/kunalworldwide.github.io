@@ -9,7 +9,7 @@ export default function HeroVisual() {
   const [canLoadScene, setCanLoadScene] = useState(false);
 
   useEffect(() => {
-    if (reducedMotion || window.innerWidth < 1024 || !window.matchMedia('(pointer: fine)').matches) return;
+    if (reducedMotion || window.innerWidth < 1024 || window.matchMedia('(pointer: coarse)').matches) return;
     const timer = window.setTimeout(() => setCanLoadScene(true), 400);
     return () => window.clearTimeout(timer);
   }, [reducedMotion]);
