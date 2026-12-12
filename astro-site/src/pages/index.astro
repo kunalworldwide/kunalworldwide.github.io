@@ -74,7 +74,7 @@ const currentRole = experience.find((item) => item.current) ?? experience[0];
       <Button href="/posts/" variant="ghost">Read the blog</Button>
     </div>
     <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {recentPosts.slice(0, 3).map((post) => <div class="reveal h-full"><PostCard title={post.data.title} description={post.data.description} date={post.data.date} categories={post.data.categories} href={`/posts/${post.id}/`} /></div>)}
+      {recentPosts.slice(0, 3).map((post) => <div class="reveal h-full"><PostCard title={post.data.title} description={post.data.description} date={post.data.date} categories={post.data.categories} image={post.data.image} href={`/posts/${post.id}/`} /></div>)}
       {mediumFeed.posts.slice(0, 3).map((post) => <div class="reveal h-full"><PostCard title={post.title} description={post.excerpt} date={post.date} href={post.url} external /></div>)}
     </div>
   </section>

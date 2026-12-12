@@ -16,7 +16,7 @@ const isActive = (href: string) => currentPath === href || (href !== '/' && curr
 <a href="#main-content" class="absolute -top-20 left-4 z-[60] bg-primary px-4 py-2 text-cornsilk focus:top-4">Skip to content</a>
 <header id="site-nav" class="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-lg">
   <nav class="container-site flex h-16 items-center justify-between gap-4" aria-label="Main navigation">
-    <a href="/" class="flex shrink-0 items-center gap-2.5" aria-label="Kunal Das, home">
+    <a href="/" class="flex shrink-0 items-center gap-2.5" aria-label="KD, Kunal Das home">
       <span class="grid h-9 w-9 place-items-center rounded-xl bg-primary font-display text-lg font-semibold text-cornsilk dark:text-sage-ink">KD</span>
       <span class="hidden font-display text-xl font-medium sm:block">Kunal Das</span>
     </a>
@@ -38,7 +38,7 @@ const isActive = (href: string) => currentPath === href || (href !== '/' && curr
       <a href="https://github.com/kunalworldwide" target="_blank" rel="noopener noreferrer" class="hidden font-mono text-xs text-muted hover:text-primary sm:block">GitHub ↗</a>
       <ThemeToggle />
       <details class="relative lg:hidden">
-        <summary class="cursor-pointer list-none rounded-full border border-border px-3 py-2 text-sm font-medium" aria-label="Open navigation">Menu</summary>
+        <summary class="cursor-pointer list-none rounded-full border border-border px-3 py-2 text-sm font-medium">Menu</summary>
         <div class="absolute right-0 mt-3 w-52 rounded-2xl border border-border bg-surface p-2 shadow-[var(--shadow-card)]">
           {navLinks.map((link) => (
             <a

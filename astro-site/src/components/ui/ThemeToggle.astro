@@ -14,7 +14,7 @@
 </button>
 <script>
   document.addEventListener('click', (event) => {
-    const button = (event.target as Element | null)?.closest('#theme-toggle');
+    const button = event.target instanceof Element ? event.target.closest('#theme-toggle') : null;
     if (!button) return;
     const dark = document.documentElement.classList.toggle('dark');
     localStorage.setItem('theme', dark ? 'dark' : 'light');

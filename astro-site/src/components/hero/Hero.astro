@@ -1,24 +1,25 @@
 ---
 import Button from '../ui/Button.astro';
 import HeroVisual from './HeroVisual';
+import HeroVisualStatic from './HeroVisualStatic.astro';
 interface Props { talkCount: number; }
 const { talkCount } = Astro.props;
 ---
 <section class="relative isolate overflow-hidden border-b border-border pt-16">
   <div class="container-site grid min-h-[calc(100svh-4rem)] items-center gap-8 py-14 lg:grid-cols-[1.1fr_0.9fr]">
     <div class="relative z-10 max-w-3xl">
-      <p class="hero-enter eyebrow text-xs font-medium uppercase tracking-[0.14em] text-primary">Developer Advocate · APAC · CAST AI</p>
-      <h1 class="hero-enter display mt-5 text-[clamp(4rem,9vw,8rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+      <p class="hero-intro eyebrow text-xs font-medium uppercase tracking-[0.14em] text-primary">Developer Advocate · APAC · CAST AI</p>
+      <h1 class="display mt-5 text-[clamp(4rem,9vw,8rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
         Kunal <span class="text-primary">Das</span>
       </h1>
-      <p class="hero-enter mt-7 max-w-xl text-xl leading-relaxed text-muted">
+      <p class="hero-intro mt-7 max-w-xl text-xl leading-relaxed text-muted">
         I work on Kubernetes, cost-aware AI infrastructure, and the communities around them. I learn fast, share what breaks, and prefer systems you can debug at 2am.
       </p>
-      <div class="hero-enter mt-8 flex flex-wrap gap-3">
+      <div class="hero-intro mt-8 flex flex-wrap gap-3">
         <Button href="/talks/">Explore the talks</Button>
         <Button href="/agents/" variant="ghost">Agentic work</Button>
       </div>
-      <div class="hero-enter mt-10 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-muted">
+      <div class="hero-intro mt-10 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-muted">
         <span>Bengaluru, India</span>
         <span>{talkCount} sessions</span>
         <span>Kubernetes · AI · FinOps</span>
@@ -26,7 +27,8 @@ const { talkCount } = Astro.props;
     </div>
     <div class="relative min-h-[320px] lg:min-h-[540px]">
       <div class="absolute inset-4 rounded-full border border-border/60" />
-      <HeroVisual client:visible />
+      <HeroVisualStatic />
+      <HeroVisual client:only="react" />
     </div>
   </div>
 </section>

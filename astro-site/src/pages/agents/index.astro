@@ -15,7 +15,7 @@ for (const agent of agents) {
   <section class="container-site pt-32 pb-16 md:pt-40">
     <SectionHeader heading="h1" eyebrow={`${agents.length} projects, workshops and sessions`} title="Agents that ship, not just demos." description="The practical side of my AI work: reasoning loops, MCP infrastructure, model routing, governance and the operating costs that appear after the demo." />
     <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {sortedAgents.map((agent) => <div class="reveal"><AgentCard agent={agent} talk={talkFor(agent)} /></div>)}
+      {sortedAgents.map((agent) => <div class="reveal"><AgentCard agent={agent} talk={talkFor(agent)} headingLevel="h2" /></div>)}
     </div>
   </section>
 </Page>

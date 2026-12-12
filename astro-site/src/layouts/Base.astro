@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import frauncesFontUrl from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 
 interface Props {
@@ -30,6 +31,7 @@ const person = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" href={frauncesFontUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/png" href="/kd_favicon.png" />
     <link rel="apple-touch-icon" href="/kd_favicon.png" />
     <meta name="generator" content={Astro.generator} />
@@ -52,7 +54,17 @@ const person = {
     {isHome && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
     <slot name="head" />
     <ClientRouter />
-    <script src="/scripts/theme.js" is:inline></script>
+    <script is:inline>
+      (() => {
+        const applyTheme = () => {
+          const stored = localStorage.getItem('theme');
+          const theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+        };
+        applyTheme();
+        document.addEventListener('astro:after-swap', applyTheme);
+      })();
+    </script>
   </head>
   <body class="min-h-screen flex flex-col">
     <slot />
@@ -60,6 +72,9 @@ const person = {
       <span class="blink">_</span> TERMINAL MODE ACTIVATED
       <br /><span class="text-sm opacity-70">Type "exit" or press ESC to return</span>
     </div>
-    <script src="/scripts/easter-eggs.js" defer is:inline></script>
+    <script>
+      import '../scripts/easter-eggs';
+      import '../scripts/youtube';
+    </script>
   </body>
 </html>

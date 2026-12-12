@@ -4,13 +4,14 @@ import Card from '../ui/Card.astro';
 import Chip from '../ui/Chip.astro';
 import { formatDate } from '../../lib/format';
 
-interface Props { talk: CollectionEntry<'talks'>; }
-const { talk } = Astro.props;
+interface Props { talk: CollectionEntry<'talks'>; headingLevel?: 'h2' | 'h3'; }
+const { talk, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
 const { data } = talk;
 ---
 <Card href={`/talks/${talk.id}/`} class="flex h-full flex-col group">
   <p class="eyebrow text-xs uppercase tracking-widest text-primary">{formatDate(data.date)} · {data.location}</p>
-  <h3 class="mt-3 text-2xl font-medium leading-snug group-hover:text-primary">{data.title}</h3>
+  <Heading class="mt-3 text-2xl font-medium leading-snug group-hover:text-primary">{data.title}</Heading>
   <p class="mt-2 text-sm text-muted">{data.event || data.venue}</p>
   <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{data.description}</p>
   <div class="mt-5 flex flex-wrap gap-1.5">

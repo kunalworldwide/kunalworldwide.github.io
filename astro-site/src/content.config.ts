@@ -53,7 +53,7 @@ const agents = defineCollection({
     date: z.coerce.date(),
     kind: z.enum(['project', 'workshop', 'talk', 'demo', 'tool']),
     status: z.enum(['live', 'wip', 'archived']).default('live'),
-    links: z.array(z.object({ label: z.string(), url: z.string().url() })),
+    links: z.array(z.object({ label: z.string(), url: z.url() })),
     talk: z.string().optional(),
     stack: z.array(z.string()),
     image: z.string().optional(),

@@ -29,7 +29,7 @@ const talkData = sortedTalks.map((talk) => ({
     <div id="talk-results" class="talk-results grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-view="grid">
       {sortedTalks.map((talk) => (
         <div data-talk-card data-talk-id={talk.id} data-year={talk.data.date.getUTCFullYear()} data-categories={talk.data.categories.join('|')} data-has-slides={Boolean(talk.data.slides).toString()} data-has-video={Boolean(talk.data.video).toString()} class="reveal h-full">
-          <TalkCard talk={talk} />
+          <TalkCard talk={talk} headingLevel="h2" />
         </div>
       ))}
     </div>
