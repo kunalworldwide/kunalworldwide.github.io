@@ -23,7 +23,7 @@ const categories = [...new Set(localPosts.flatMap((post) => post.data.categories
     <section id="on-this-site" aria-labelledby="on-site-heading">
       <h2 id="on-site-heading" class="mb-8 text-3xl font-medium">On this site</h2>
       <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {localPosts.map((post) => <div class="reveal h-full"><PostCard title={post.data.title} description={post.data.description} date={post.data.date} categories={post.data.categories} href={`/posts/${post.id}/`} /></div>)}
+        {localPosts.map((post) => <div class="reveal h-full"><PostCard title={post.data.title} description={post.data.description} date={post.data.date} categories={post.data.categories} image={post.data.image} href={`/posts/${post.id}/`} /></div>)}
       </div>
       <div class="mt-10 flex flex-wrap gap-2" aria-label="Topics on this site">
         {categories.map((category) => <span class="rounded-full bg-surface-2 px-3 py-1 text-xs font-medium text-muted">#{category}</span>)}

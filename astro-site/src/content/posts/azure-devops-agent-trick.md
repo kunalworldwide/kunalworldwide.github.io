@@ -3,7 +3,7 @@ title: "The Trick to Not Using a Self-Hosted Agent in Azure DevOps"
 description: "Learn how to overcome firewall restrictions in Azure DevOps pipelines without using self-hosted agents"
 date: 2022-11-18
 categories: [Azure, DevOps, Security, Infrastructure]
-image: "https://miro.medium.com/v2/resize:fit:700/0*abFuG6O6narmeqHG.png"
+image: "/posts/assets/azure-devops-agent-trick-6c1d129e42.png"
 ---
 
 When you want to design the build and release pipeline for any software development the one thing that comes to mind is where to do the whole operation. There are two ways of doing it - the free and easy way is to use a Microsoft Hosted build agent, but in some cases, we may need to use a Self-hosted build agent.

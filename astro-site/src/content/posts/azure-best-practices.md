@@ -3,7 +3,7 @@ title: "Comprehensive Azure Best Practices Guide"
 description: "A complete guide to Azure best practices covering security, management, operations, and service-specific recommendations"
 date: 2022-12-03
 categories: [Azure, Security, Best Practices, Cloud]
-image: "https://miro.medium.com/v2/resize:fit:700/0*JFxFUjxO8pAiWsq0.png"
+image: "/posts/assets/azure-best-practices-1b97896dfc.png"
 ---
 
 Azure best practices assist businesses in making the most of Azure resources to create and maintain scalable, cost-efficient, and secure solutions on the Microsoft Azure cloud.

@@ -10,10 +10,13 @@ interface Props {
   href: string;
   categories?: string[];
   external?: boolean;
+  image?: string;
 }
-const { title, description, date, href, categories = [], external = false } = Astro.props;
+const { title, description, date, href, categories = [], external = false, image } = Astro.props;
 ---
-<Card href={href} external={external} class="flex h-full flex-col group">
+<Card href={href} external={external} class="overflow-hidden flex h-full flex-col group">
+  {image && <img src={image} alt="" loading="lazy" width="700" class="-mx-6 -mt-6 mb-5 aspect-[2/1] w-[calc(100%+3rem)] max-w-none rounded-t-xl object-cover" />}
+
   <div class="flex items-center justify-between gap-3">
     <p class="eyebrow text-xs uppercase tracking-widest text-primary">{external ? 'Medium' : 'On this site'} · {formatDate(date)}</p>
     <span aria-hidden="true" class="text-primary">{external ? '↗' : '→'}</span>

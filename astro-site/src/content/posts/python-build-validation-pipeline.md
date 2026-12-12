@@ -3,7 +3,7 @@ title: "Setting Up a Comprehensive Python Build Validation Pipeline in Azure Dev
 description: "A complete guide to implementing code quality checks, testing, and validation for Python projects using Azure DevOps"
 date: 2024-10-03
 categories: [Python, DevOps, Code Quality, CI/CD]
-image: "https://miro.medium.com/v2/resize:fit:720/format:webp/0*JyazbS5mBODLoH6n.png"
+image: "/posts/assets/python-build-validation-pipeline-f3712e9ae1.webp"
 ---
 
 Almost everyone who deploys Python code wants to have it thoroughly checked and follow proper standards. However, setting up a code quality pipeline can be cumbersome due to:

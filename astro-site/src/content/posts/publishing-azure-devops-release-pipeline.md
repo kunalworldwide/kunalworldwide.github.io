@@ -3,7 +3,7 @@ title: "How to Publish from Release Pipeline in Azure DevOps"
 description: "A step-by-step guide to publishing artifacts from Azure DevOps release pipelines using git repositories"
 date: 2022-12-26
 categories: [Azure DevOps, CI/CD, Git, DevOps]
-image: "https://miro.medium.com/v2/resize:fit:700/1*A_IveIUhnhHOzi_a04hecA.png"
+image: "/posts/assets/publishing-azure-devops-release-pipeline-573bcbfc48.png"
 ---
 
 In this section, I shall describe how you can get the artifact from the release pipeline.

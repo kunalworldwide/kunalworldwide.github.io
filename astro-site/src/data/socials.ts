@@ -1,5 +1,6 @@
 export const email = 'contactkunalmail.region943@passinbox.com';
 export const calendly = 'https://calendly.com/kunalworldwide/quick-chat';
+export const topmate = 'https://topmate.io/kunaldas';
 export const twitterHandle = '@kunald_official';
 
 export const socials = [

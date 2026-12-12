@@ -3,7 +3,7 @@ title: "Azure Container Apps: Your Complete Guide to Serverless Container Deploy
 description: "A comprehensive, hands-on guide to Azure Container Apps, including production best practices, migration strategies, and a real-world demo"
 date: 2025-06-07
 categories: [Azure, Container Apps, Serverless, Cloud]
-image: "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*0gtLX28EGPnAMoiX1qfSvQ.png"
+image: "/posts/assets/azure-containerapps-handson-d219fc37fd.webp"
 ---
 
 ## Introduction: Why I'm Excited About Azure Container Apps

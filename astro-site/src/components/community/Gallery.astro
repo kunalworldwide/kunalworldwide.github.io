@@ -1,0 +1,20 @@
+---
+import { Picture } from 'astro:assets';
+import { gallery } from '../../data/gallery';
+---
+<div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+  {gallery.map((photo, index) => (
+    <figure class:list={['overflow-hidden rounded-2xl border border-border bg-surface', index === 0 ? 'col-span-2 row-span-2' : '']}>
+      <Picture
+        src={photo.image}
+        alt={photo.alt}
+        formats={['avif', 'webp']}
+        widths={[320, 480, 640]}
+        sizes={index === 0 ? '(max-width: 768px) 90vw, 45vw' : '(max-width: 768px) 45vw, 23vw'}
+        width={640}
+        loading={index < 3 ? 'eager' : 'lazy'}
+        class={`h-full w-full object-cover ${index === 0 ? 'aspect-square md:aspect-[4/3]' : 'aspect-[4/3]'}`}
+      />
+    </figure>
+  ))}
+</div>

@@ -1,22 +1,15 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import AboutContent from '../components/sections/AboutContent';
+import Page from '../layouts/Page.astro';
+import AboutContent from '../components/about/AboutContent.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Button from '../components/ui/Button.astro';
 ---
-
-<BaseLayout title="About" description="Kunal Das is a Developer Advocate and Cloud Native Consultant at CAST AI, specializing in Kubernetes cost optimization and CNCF community leadership across APAC. 8+ years experience, 25+ conference talks.">
-  <!-- Header -->
-  <section class="pt-32 pb-8 px-4 sm:px-6 lg:px-8 animated-gradient text-white">
-    <div class="max-w-7xl mx-auto text-center">
-      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
-        Kunal Das — Developer Advocate & Cloud Native Consultant
-      </h1>
-      <p class="text-xl opacity-90 max-w-2xl mx-auto">
-        Bengaluru, India · CAST AI · CNCF Community Leader
-      </p>
+<Page title="About" description="Kunal Das is a Developer Advocate for APAC at CAST AI, working on Kubernetes, platform engineering and AI infrastructure. Explore his experience, communities and technical credentials.">
+  <div class="container-site pt-32 pb-24 md:pt-40">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeader heading="h1" eyebrow="About" title="I learn in public and build for production." description="Developer advocate, community organiser and infrastructure engineer. Also the person explaining why the cheap model is not always the cheap outcome." />
+      <Button href="/contact/" variant="ghost">Invite me to speak</Button>
     </div>
-  </section>
-
-  <section class="py-8 px-4 sm:px-6 lg:px-8">
-    <AboutContent client:load />
-  </section>
-</BaseLayout>
+    <AboutContent />
+  </div>
+</Page>

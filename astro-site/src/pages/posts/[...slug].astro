@@ -22,5 +22,6 @@ const { data } = post;
       {data.categories.map((category) => <Chip category={category}>{category}</Chip>)}
     </div>
   </header>
+  {data.image?.startsWith('/') && <img src={data.image} alt={data.title} class="mb-10 max-h-[480px] w-full rounded-2xl border border-border object-contain" loading="eager" />}
   <Content />
 </Prose>
