@@ -1,0 +1,10 @@
+---
+interface Props { category?: string; }
+const { category = '' } = Astro.props;
+const lower = category.toLowerCase();
+const accent = lower === 'ai' || lower === 'llm' ? 'border-bronze'
+  : lower === 'finops' ? 'border-bronze-deep'
+  : lower === 'cloud' ? 'border-sage'
+  : 'border-sage-deep';
+---
+<span class={`inline-flex rounded-full border-l-[3px] bg-surface-2 px-3 py-1 text-sm text-foreground ${accent}`}><slot>{category}</slot></span>

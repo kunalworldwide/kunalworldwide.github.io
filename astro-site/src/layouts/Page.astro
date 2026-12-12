@@ -1,0 +1,23 @@
+---
+import Base from './Base.astro';
+import Navbar from '../components/ui/Navbar.astro';
+import Footer from '../components/ui/Footer.astro';
+import { calendly } from '../data/socials';
+
+interface Props { title: string; description?: string; image?: string; }
+---
+<Base {...Astro.props}>
+  <Navbar />
+  <main id="main-content" class="flex-1">
+    <slot />
+  </main>
+  <Footer />
+  <a
+    href={calendly}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-semibold text-sage-ink shadow-[var(--shadow-card)] hover:-translate-y-0.5"
+  >
+    <span aria-hidden="true">↗</span> Book a quick chat
+  </a>
+</Base>

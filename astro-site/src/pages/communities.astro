@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CommunityEvents from '../components/sections/CommunityEvents';
 import CommunityGallery from '../components/sections/CommunityGallery';
+import { communities } from '../data/communities';
 
 // City skyline SVGs
 const skylines: Record<string, string> = {
@@ -11,87 +12,8 @@ const skylines: Record<string, string> = {
   'Pan-India': `<svg viewBox="0 0 400 100" preserveAspectRatio="xMidYMax slice" class="w-full h-full"><defs><linearGradient id="india-grad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:currentColor;stop-opacity:0.25"/><stop offset="100%" style="stop-color:currentColor;stop-opacity:0.05"/></linearGradient></defs><path fill="url(#india-grad)" d="M180,15 L195,12 L210,10 L225,12 L240,18 L250,15 L260,20 L268,25 L275,22 L280,28 L275,35 L280,40 L285,38 L290,45 L285,52 L280,58 L275,55 L270,60 L265,65 L260,62 L255,68 L250,72 L245,70 L240,75 L235,80 L225,85 L215,88 L205,85 L200,90 L195,92 L190,88 L185,82 L180,78 L175,80 L170,75 L168,68 L165,62 L160,58 L155,55 L150,50 L148,45 L150,40 L155,35 L160,30 L165,25 L170,20 L175,18 Z"/><circle fill="currentColor" opacity="0.4" cx="220" cy="55" r="3"/><circle fill="currentColor" opacity="0.4" cx="245" cy="45" r="3"/><circle fill="currentColor" opacity="0.4" cx="190" cy="70" r="3"/><circle fill="currentColor" opacity="0.4" cx="175" cy="50" r="3"/><circle fill="currentColor" opacity="0.4" cx="265" cy="55" r="3"/></svg>`
 };
 
-const communities = [
-  {
-    name: 'CLOUDxAI Conference 2026',
-    city: 'Bengaluru',
-    description: "Bringing together engineers, AI and application developers, platform teams, and cloud practitioners who are building the next phase of cloud-native evolution, where automation begins to think for itself. Meet and hear from well-known speakers, leading brands, and engineering teams driving real innovation.",
-    tagline: 'When a machine learns, the cloud starts to think.',
-    role: 'Conference Organizer',
-    period: 'Jan 2026 - Present',
-    links: [
-      { label: 'Conference Website', url: 'https://cloudxai.dev', color: 'teal' },
-    ],
-    gradient: 'from-teal-500 to-blue-600',
-    featured: true,
-  },
-  {
-    name: 'HashiCorp User Group Bengaluru',
-    city: 'Bengaluru',
-    description: 'Organizing and leading Bengaluru\'s HashiCorp User Group, building a thriving community of DevOps engineers, platform engineers, and cloud enthusiasts. Quarterly technical meetups on Terraform, Vault, Consul, and the HashiCorp ecosystem.',
-    role: 'Co-Organizer',
-    period: 'Aug 2025 - Present',
-    members: '800+',
-    links: [
-      { label: 'Meetup', url: 'https://www.meetup.com/hug-bangalore', color: 'red' },
-    ],
-    gradient: 'from-violet-500 to-purple-500',
-    featured: false,
-  },
-  {
-    name: 'Cloud Computing Circle (C3)',
-    city: 'Bengaluru',
-    description: 'A vibrant community of cloud-native enthusiasts in Bengaluru. We meet regularly to discuss Kubernetes, containers, and cloud technologies.',
-    role: 'Organizer',
-    period: 'Jul 2025 - Present',
-    members: '5000+',
-    links: [
-      { label: 'Luma', url: 'https://lu.ma/cloudevents', color: 'blue' },
-      { label: 'All Links', url: 'https://c3meetup.taplink.bio', color: 'slate' },
-    ],
-    gradient: 'from-orange-500 to-red-500',
-    featured: false,
-  },
-  {
-    name: 'Cloud Native Kolkata',
-    city: 'Kolkata',
-    description: 'CNCF community chapter for Kolkata, bringing cloud-native technologies and Kubernetes knowledge to eastern India.',
-    role: 'Organizer',
-    period: 'Jul 2025 - Present',
-    members: '500+',
-    links: [
-      { label: 'CNCF Community', url: 'https://community.cncf.io/cloud-native-kolkata/', color: 'blue' },
-    ],
-    gradient: 'from-blue-500 to-cyan-500',
-    featured: false,
-  },
-  {
-    name: 'KSUG.AI – KubeSmart & AI User Group',
-    city: 'Pan-India',
-    description: 'A thriving community focused on Kubernetes, multi-cloud architectures, and AI/ML workloads. Bringing together developers, architects, platform engineers, and innovators from across India to share knowledge and best practices in cloud-native technologies.',
-    role: 'Organizer',
-    period: 'Dec 2024 - Jul 2025',
-    members: '400+',
-    links: [
-      { label: 'KSUG.AI', url: 'https://ksug.ai', color: 'blue' },
-    ],
-    gradient: 'from-pink-500 to-rose-500',
-    featured: false,
-  },
-  {
-    name: 'Cloud Native Mumbai',
-    city: 'Mumbai',
-    description: 'CNCF community chapter for Mumbai, fostering cloud-native adoption in the financial capital of India.',
-    role: 'Co-Organizer',
-    period: '2024 - Present',
-    members: '300+',
-    links: [
-      { label: 'CNCF Community', url: 'https://community.cncf.io/cloud-native-mumbai-city/', color: 'blue' },
-    ],
-    gradient: 'from-emerald-500 to-teal-500',
-    featured: false,
-  },
-];
+// Community records live in src/data/communities.ts.
+
 
 const featuredCommunity = communities.find(c => c.featured);
 const otherCommunities = communities.filter(c => !c.featured);
