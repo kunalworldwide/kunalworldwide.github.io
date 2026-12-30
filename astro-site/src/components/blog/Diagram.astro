@@ -1,0 +1,37 @@
+---
+const {index:i}=Astro.props;
+const range=(n:number)=>Array.from({length:n},(_,k)=>k);
+const accent=['#96d6c6','#96d6c6','#f8f7f2'][i%3];
+---
+<svg viewBox="0 0 480 270" class="w-full" aria-hidden="true" style="background:radial-gradient(ellipse at center,#14635e,#09181e 66%,#09181e)">
+ <defs>
+  <pattern id={'grid'+i} width="40" height="24" patternUnits="userSpaceOnUse"><path d="M0 0L40 24M0 24L40 0" stroke="#96d6c6" stroke-opacity=".09"/></pattern>
+ </defs>
+ <rect width="480" height="270" fill={'url(#grid'+i+')'}/>
+ <g stroke="#96d6c6" fill="none" stroke-width="1.2">
+ {i%3===0 && <g transform="translate(240 135)">
+  {range(7).map(k=><path d="M-102 0 0 -56 102 0 0 56Z" transform={'translate(0 '+(k-3)*19+')'} opacity={k===0||k===6?1:.32}/>)}
+  <path d="M-102 -57V57 M102 -57V57 M0 1V113 M0 -113V-1"/>
+  <g transform={'rotate('+(i*11-32)+')'} stroke={accent} style="filter:drop-shadow(0 0 7px #14635e)">
+   {range(23).map(k=><ellipse rx={Math.sqrt(55**2-((k-11)*4.8)**2)} ry="8" cy={(k-11)*4.8} stroke-dasharray="1 2"/>)}
+  </g>
+ </g>}
+ {i%3===1 && range(4).map(k=><g transform={'translate('+(71+112*k)+' 135)'}>
+   {k<3&&<path d="M40 0H72m-6 -5 6 5 -6 5"/>}
+   <rect x="-40" y="-29" width="80" height="58" rx="9" fill="#14242d" stroke={k===3?accent:'#96d6c6'} style={k===2?'filter:drop-shadow(0 0 13px #14635e)':''}/>
+   <path d="M-25 -10H23 M-25 0H8 M-25 10H17" stroke-width="3" stroke={k===3?accent:'#f8f7f2'}/>
+   <path d="M0 29V60H-23V77" stroke-dasharray="3 3"/><circle cx="-23" cy="77" r="4" fill={accent}/>
+   <text y="-43" fill="#f8f7f2" stroke="none" text-anchor="middle" font-size="10" font-family="monospace">{['SOURCE','BUILD','TEST','DEPLOY'][k]}</text>
+ </g>)}
+ {i%3===2 && <g>
+  <path d="M121 135H355"/><rect x="45" y="107" width="76" height="56" rx="7" fill="#14242d"/><path d="M61 123H99M61 135H88M61 147H103" stroke="#96d6c6" stroke-width="4"/>
+  {range(4).map(k=><g transform={'translate(240 '+(48+k*58)+')'}>
+   <path d={'M-90 '+(87-58*k)+'V0H-60M60 0H90V'+(87-58*k)}/>
+   <rect x="-60" y="-20" width="120" height="40" rx="6" fill="#14242d"/>
+   <circle cx="-38" r="8" stroke="#96d6c6"/><path d="M-17 -5H42 M-17 5H28" stroke-width="3"/>
+  </g>)}
+  <rect x="355" y="119" width="74" height="32" rx="6" fill="#96d6c6"/><path d="M383 134l7 7 12 -13" stroke="#14242d" stroke-width="3"/>
+ </g>}
+ </g>
+ <text x="18" y="24" fill="#96d6c6" font-family="monospace" font-size="9" letter-spacing="2">KD / {String(i+1).padStart(2,'0')}</text>
+</svg>

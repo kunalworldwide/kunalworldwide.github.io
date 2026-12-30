@@ -3,7 +3,7 @@ title: "Creating Azure Web App CI/CD with Terraform and Azure DevOps"
 description: "Step-by-step guide to setting up a complete CI/CD pipeline for Azure Web Apps using Terraform and Azure DevOps"
 date: 2023-07-07
 categories: [Azure, DevOps, Terraform, Web Apps, CI/CD]
-image: "https://miro.medium.com/v2/resize:fit:700/1*hj3ezml_2bs9uDUssU4oLQ.png"
+image: "/posts/assets/azure-webapp-cicd-terraform-746c7e2c94.png"
 ---
 
 In today's fast-paced development environment, implementing Continuous Integration and Continuous Deployment (CI/CD) is crucial for efficient software delivery.

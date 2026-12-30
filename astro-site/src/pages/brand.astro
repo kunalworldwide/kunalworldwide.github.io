@@ -1,0 +1,20 @@
+---
+import Page from '../layouts/Page.astro';
+const colors = [['Ink','#14242d','Headlines and night mode'],['Paper','#f8f7f2','Reading surfaces'],['Pine','#14635e','Links and actions'],['Sea glass','#96d6c6','Highlights and night actions']];
+---
+<Page title="Brand book">
+  <section class="container-site py-32">
+    <p class="eyebrow text-primary">KD / Visual identity</p>
+    <h1 class="my-6 text-6xl">Kunal <em class="text-primary">Das</em></h1>
+    <p>Use the full name on introductions. Reserve KD for compact spaces like the navigation and favicon.</p>
+    <div class="my-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {colors.map(([name,hex,role])=><div><div class="mb-4 h-36 rounded-xl border border-border" style={{backgroundColor:hex}}></div><strong>{name}</strong> <code>{hex}</code><p>{role}</p></div>)}
+    </div>
+    <h2 class="text-4xl">Fraunces for titles</h2>
+    <p class="my-4">Set articles in Inter. Use JetBrains Mono for code, dates and short labels.</p>
+    <code>01 / Bengaluru · Kubernetes</code>
+    <h2 class="mt-12 text-4xl">Voice and movement</h2>
+    <p class="my-4 max-w-xl">Write like a colleague sharing a working demo. Start with the problem, show what broke, then give the reader something to try. Keep motion in the introduction and let the articles sit still.</p>
+    <a class="text-primary underline" href="/">Back to Studio</a>
+  </section>
+</Page>

@@ -1,0 +1,91 @@
+---
+import Studio from './Studio.astro';
+import Portrait from './Portrait';
+import Button from '../ui/Button.astro';
+interface Props { talkCount: number }
+const {talkCount} = Astro.props;
+---
+<section class="studio relative isolate overflow-hidden pt-16">
+  <div class="container-site grid grid-cols-1 items-center gap-10 py-10 md:py-14 lg:gap-14 lg:min-h-[min(88svh,56rem)] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+    <div>
+      <p class="eyebrow text-sm leading-relaxed tracking-wide text-primary">Staff Developer Advocate at kimchi.dev by CAST AI</p>
+      <h1 class="my-6 text-[clamp(3rem,8.2vw,7.2rem)] font-semibold leading-tight tracking-[-.04em]">Kunal <em class="text-primary">Das</em></h1>
+      <p class="max-w-lg text-xl leading-relaxed">I help developers build with Kimchi, an open-source coding agent that picks the right model for each task and keeps costs in view.</p>
+      <div class="my-8 flex flex-wrap gap-3">
+        <Button href="/talks/">Explore {talkCount} sessions</Button>
+        <Button href="/posts/" variant="ghost">Read the blog</Button>
+      </div>
+      <div class="flex flex-wrap gap-5 font-mono text-xs text-muted">
+        <span>Bengaluru, India</span>
+      </div>
+      <Studio />
+    </div>
+    <figure class="mx-auto w-full max-w-[480px]">
+      <div class="portrait relative aspect-square overflow-hidden">
+        <div class="subject absolute inset-0"><Portrait client:visible /></div>
+      </div>
+      <portrait-switch>
+        <div role="group" aria-label="Choose portrait" class="portrait-track">
+          <button aria-pressed="true">Real me</button>
+          <button aria-pressed="false">Digital me</button>
+        </div>
+        <span class="surprise" hidden role="status">Hello from the other side 👋</span>
+      </portrait-switch>
+      <figcaption class="mt-5 flex justify-center flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-muted">
+        <a href="/classic/" class="underline underline-offset-4">A · Original</a>
+        <strong class="text-primary">B · Studio</strong>
+        <a href="/brand/" class="underline underline-offset-4">Brand book</a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+.studio{--glow:#77c8b6;--warm:#f4cc97;background:radial-gradient(320px circle at var(--mx,75%) var(--my,45%),color-mix(in srgb,var(--glow) 24%,transparent),transparent),var(--bg)}
+.studio[data-tint="1"]{--glow:#b6a3ec;--warm:#f4b7bb;--color-primary:light-dark(#594398,#cabbff)}
+.studio[data-tint="2"]{--glow:#f1aa75;--warm:#f0d881;--color-primary:light-dark(#914826,#ffc49f)}
+.studio::before{mask-image:linear-gradient(black 72%,transparent 90%)}.studio::before,.studio::after{content:"";position:absolute;pointer-events:none;z-index:-1;inset:0}
+.studio::before{inset:-25%;background:radial-gradient(ellipse 34% 24% at 72% 60%,var(--glow),transparent),radial-gradient(ellipse 26% 32% at 62% 35%,var(--warm),transparent),radial-gradient(ellipse 30% 20% at 28% 86%,var(--glow),transparent);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.studio::after{background-image:radial-gradient(var(--fg-muted) .8px,transparent 1px);background-size:24px 24px;opacity:.18}
+.portrait{border-radius:50%}
+.portrait::before{content:"";position:absolute;inset:2%;border:1px dashed var(--color-primary);opacity:.46;border-radius:50%}
+.subject{transition:transform .5s;transform-origin:50% 26%}
+.studio:global(.zoomed) .subject{transform:scale(1.15)}
+.studio:global(.paused)::before{animation-play-state:paused}
+@keyframes drift{from{transform:rotate(-9deg) translate(-4%,2%) scale(1.05)}to{transform:rotate(12deg) translate(5%,-3%) scale(1.23)}}
+@media(prefers-reduced-motion:reduce){.studio::before{animation:none}.subject{transition:none}}
+</style>
+<style>
+portrait-switch{display:block;position:relative}
+.portrait-track{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,16rem);margin:1.25rem auto 0;padding:5px;border:1px solid var(--border);background:var(--surface);border-radius:99px;box-shadow:0 8px 30px #14242d14}
+.portrait-track::before{content:"";position:absolute;inset:5px auto 5px 5px;width:calc(50% - 5px);border-radius:99px;background:var(--color-primary);transition:transform .26s ease;z-index:-1}
+.portrait-track:has(button:last-child[aria-pressed=true])::before{transform:translateX(100%)}
+.portrait-track button{display:grid;place-items:center;min-height:44px;height:auto;font:600 .875rem/1.4 var(--font-sans);padding:.5rem .25rem;border-radius:99px;cursor:pointer;background:none;white-space:nowrap}
+.portrait-track button[aria-pressed=true]{color:var(--bg)}
+@media(prefers-reduced-motion:reduce){.portrait-track::before{transition:none}}
+.surprise{position:absolute;bottom:5rem;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;padding:.5rem 1rem;border-radius:16px;background:var(--surface)}
+</style>
+<script>
+class PortraitSwitch extends HTMLElement{
+ timer=0;
+ connectedCallback(){
+ const hero=this.closest('section')!;
+ const buttons=this.querySelectorAll('button');
+ const bubble=this.querySelector<HTMLElement>('.surprise')!;
+ let changes=0;
+ const select=(i:number)=>{
+   buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+   hero.dataset.character=i?'digital':'real';
+   bubble.hidden=true;
+ };
+ buttons.forEach((button,i)=>button.onclick=()=>{
+   if(button.getAttribute('aria-pressed')==='true')return;
+   select(i);
+   if(++changes===3){bubble.hidden=false;this.timer=window.setTimeout(()=>bubble.hidden=true,3000);changes=0}
+ });
+ const reset=hero.querySelector<HTMLButtonElement>('button[aria-label="Reset canvas"]')!;
+ reset.addEventListener('click',()=>{select(0);changes=0});
+ }
+ disconnectedCallback(){clearTimeout(this.timer)}
+}
+if(!customElements.get('portrait-switch'))customElements.define('portrait-switch',PortraitSwitch);
+</script>

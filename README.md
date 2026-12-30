@@ -54,7 +54,7 @@ astro-site/
 
 ## Deployment
 
-Pushes to `main` branch trigger automatic deployment via GitHub Actions.
+Changes to `astro-site/` or the deployment workflow on `main` build with Node 24, publish to GitHub Pages and check the public site. Use the Actions tab to run Deploy Astro Site manually. To roll back, revert the release commit on `main`.
 
 ## License
 

@@ -46,6 +46,9 @@ jobs:
         env:
           SITE: ${{ steps.pages.outputs.origin }}
 
+      - name: Stamp release for verification
+        run: echo "$GITHUB_SHA" > astro-site/dist/release.txt
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -61,3 +64,23 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify the public site
+        timeout-minutes: 4
+        run: |
+          for attempt in {1..12}; do
+            if [ "$(curl -fsSL --max-time 10 "https://kunaldas.net/release.txt?build=$GITHUB_SHA")" = "$GITHUB_SHA" ]; then break; fi
+            if [ "$attempt" = 12 ]; then exit 1; fi
+            sleep 8
+          done
+          for page in / /talks/ /posts/ /communities/; do
+            for attempt in {1..8}; do
+              if curl -fsSL --max-time 12 "https://kunaldas.net$page?build=$GITHUB_SHA" -o "$RUNNER_TEMP/site.html" &&
+                grep -Fq "https://kunaldas.net$page" "$RUNNER_TEMP/site.html"; then
+                echo "Verified $page"
+                break
+              fi
+              if [ "$attempt" = 8 ]; then exit 1; fi
+              sleep 8
+            done
+          done

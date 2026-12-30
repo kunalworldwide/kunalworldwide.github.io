@@ -1,0 +1,62 @@
+---
+import { Picture } from 'astro:assets';
+import { gallery } from '../../data/gallery';
+---
+<community-reel class="block">
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+    <h2 class="text-3xl">Community album</h2>
+    <div class="flex items-center gap-2">
+      <button aria-label="Previous album image">←</button>
+      <button>Play album</button>
+      <button aria-label="Next album image">→</button>
+    </div>
+  </div>
+  <div class="rail flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4" tabindex="0" aria-label="Community photographs">
+    {gallery.map((photo) => (
+      <figure class="shrink-0 basis-[86%] snap-start overflow-hidden rounded-2xl border border-border bg-surface sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2rem)/3)]">
+        <Picture src={photo.image} alt={photo.alt} formats={['avif', 'webp']} widths={[320,480,640]} sizes="(max-width:640px) 86vw, (max-width:1024px) 45vw, 380px" width={640} loading="lazy" class="aspect-[4/3] w-full object-cover"/>
+      </figure>
+    ))}
+  </div>
+</community-reel>
+<style>
+button{border:1px solid var(--border);border-radius:99px;min-width:42px;height:42px;padding:0 .85rem;font-size:.875rem;cursor:pointer}
+button:hover{background:var(--surface-2)}
+.rail{scrollbar-width:thin;scrollbar-color:var(--color-primary) transparent}
+</style>
+<script>
+class CommunityReel extends HTMLElement {
+ cleanup?:()=>void;
+ disconnectedCallback(){this.cleanup?.()}
+ connectedCallback(){
+  const rail=this.querySelector<HTMLElement>('.rail')!;
+  const [prev,toggle,next]=this.querySelectorAll('button');
+  const media=matchMedia('(prefers-reduced-motion: reduce)');
+  let visible=false,playing=!media.matches,timer=0;
+  function advance(direction:number){
+    const step=rail.children[1].getBoundingClientRect().left-rail.children[0].getBoundingClientRect().left;
+    const end=rail.scrollWidth-rail.clientWidth;
+    let left=rail.scrollLeft+direction*step;
+    if(direction>0&&rail.scrollLeft>=end-2)left=0;
+    if(direction<0&&rail.scrollLeft<2)left=end;
+    rail.scrollTo({left,behavior:media.matches?'instant':'smooth'});
+  }
+  function sync(){
+    clearInterval(timer);
+    toggle.textContent=playing?'Pause album':'Play album';
+    if(playing&&visible&&!document.hidden)timer=window.setInterval(()=>advance(1),4500);
+  }
+  function stop(){playing=false;sync()}
+  prev.onclick=()=>{stop();advance(-1)};
+  next.onclick=()=>{stop();advance(1)};
+  toggle.onclick=()=>{playing=!playing;sync()};
+  rail.onpointerdown=rail.onkeydown=rail.onwheel=stop;
+  const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()});
+  observer.observe(rail);sync();
+  document.addEventListener('visibilitychange',sync);
+  media.addEventListener('change',stop);
+  this.cleanup=()=>{observer.disconnect();clearInterval(timer);media.removeEventListener('change',stop);document.removeEventListener('visibilitychange',sync)};
+ }
+}
+if(!customElements.get('community-reel'))customElements.define('community-reel',CommunityReel);
+</script>

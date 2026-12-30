@@ -3,7 +3,7 @@ title: "Comprehensive Guide: Running GPU Workloads on Kubernetes"
 description: "Deep dive into running and managing GPU workloads on Kubernetes clusters, including setup, optimization, and best practices"
 date: 2024-12-06
 categories: [Kubernetes, GPU, Cloud Computing, DevOps]
-image: "https://miro.medium.com/v2/resize:fit:700/1*kfaefcgQPHrPsNobjuiiSg.jpeg"
+image: "/posts/assets/exploring-azure-storage-services-4de18b6d8e.jpeg"
 ---
 
 ## Understanding GPU Computing in Kubernetes

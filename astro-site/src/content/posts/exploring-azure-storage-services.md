@@ -3,7 +3,7 @@ title: "Exploring Azure Storage Services"
 description: "A comprehensive guide to understanding different Azure storage solutions including Blob, File, Queue, Table, and Disk storage"
 date: 2024-01-19
 categories: [Azure, Storage, Cloud Infrastructure]
-image: "https://miro.medium.com/v2/resize:fit:700/1*kfaefcgQPHrPsNobjuiiSg.jpeg"
+image: "/posts/assets/exploring-azure-storage-services-4de18b6d8e.jpeg"
 ---
 
 Azure, Microsoft's cloud computing service, offers a range of storage solutions designed to meet the diverse needs of modern businesses.

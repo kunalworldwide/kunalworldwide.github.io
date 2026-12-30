@@ -3,7 +3,7 @@ title: "Deploying Azure Data Factory, Azure Databricks, Azure Data Lake Storage 
 description: "A comprehensive guide to deploying Azure data services using Terraform"
 date: 2022-10-12
 categories: [Azure, Terraform, DevOps, Data Engineering]
-image: "https://miro.medium.com/v2/resize:fit:720/format:webp/1*u3A9mWuZN_E-v-W8pi12uw.png"
+image: "/posts/assets/deploying-azure-services-terraform-b13847b998.webp"
 ---
 
 Here I am going to share some terraform code to deploy ADF, ADLS, ADB, and several other necessary resources.

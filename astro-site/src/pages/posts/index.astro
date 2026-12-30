@@ -1,51 +1,113 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import MediumPosts from '../../components/sections/MediumPosts';
+import Diagram from '../../components/blog/Diagram.astro';
+import Page from '../../layouts/Page.astro';
+import {blogArticles} from '../../lib/blog';
+import {formatDate} from '../../lib/format';
+import {Search,ArrowUpRight,Rss} from 'lucide-react';
+const articles=await blogArticles();
+const topics=[...new Set(articles.flatMap(p=>p.categories))].sort();
 ---
-
-<BaseLayout title="Blog" description="Technical articles on DevOps, Kubernetes, Cloud Computing, and more by Kunal Das">
-  <!-- Header -->
-  <section class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 animated-gradient text-white">
-    <div class="max-w-7xl mx-auto text-center">
-      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
-        Blog
-      </h1>
-      <p class="text-xl opacity-90 max-w-2xl mx-auto">
-        Thoughts on DevOps, cloud architecture, Kubernetes, and building scalable systems
-      </p>
-      <a
-        href="https://kunaldaskd.medium.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="mt-6 inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors"
-      >
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>
-        </svg>
-        <span>Follow me on Medium</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- Posts Grid -->
-  <section class="py-12 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-      <MediumPosts client:load />
-
-      <!-- Direct Medium Link -->
-      <div class="mt-12 text-center">
-        <a
-          href="https://kunaldaskd.medium.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 text-slate-400 hover:text-blue-400 transition-colors"
-        >
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>
-          </svg>
-          Follow me on Medium for more posts →
-        </a>
+<Page title="Blog" description="Search Kunal Das’s articles on Kubernetes, AI infrastructure, Azure and DevOps.">
+ <section class="container-site pt-28 pb-20 md:pt-36">
+  <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+   <div><p class="font-mono text-sm uppercase tracking-widest text-primary">Blog</p>
+   <div class="mt-4 flex flex-wrap items-center gap-6"><h1 class="text-5xl font-sans font-medium tracking-tight md:text-6xl">Recent posts</h1><p class="max-w-md border-l border-border pl-6 text-lg text-muted">Field notes on Kubernetes, cloud infrastructure and running AI workloads.</p></div></div>
+   <div class="flex gap-5 text-sm text-primary"><a class="inline-flex items-center gap-2" href="/rss.xml"><Rss size={15}/>RSS</a><a href="https://medium.com/@kunaldaskd">Follow on Medium <ArrowUpRight className="inline" size={16}/></a></div>
+  </div>
+  <blog-library class="block">
+   <div class="grid grid-cols-2 items-end gap-3 rounded-2xl border border-border bg-surface-2 p-4 md:grid-cols-[3fr_1fr]">
+    <label class="col-span-2 min-w-0 md:col-span-1">Search articles
+     <span class="relative block"><Search size={18} className="absolute top-4 left-4 text-muted"/><input class="pl-11" type="search" placeholder="Search by keyword or topic" /></span>
+    </label>
+    <label hidden>Topic<select aria-label="Topic" name="topic"><option value="">All topics</option>{topics.map(topic=><option>{topic}</option>)}</select></label>
+    <label class="col-span-2 md:col-span-1">Sort by<select aria-label="Sort by" name="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">Title A–Z</option><option value="za">Title Z–A</option></select></label>
+   </div>
+   <div class="mt-5 flex flex-wrap items-center gap-2" aria-label="Filter by topic">
+    {['','Kubernetes','Azure','DevOps','Terraform','GPU','Security'].map(t=><button data-topic={t}>{t||'All topics'}</button>)}
+    <details class="contents"><summary class="cursor-pointer px-3 text-sm">More topics</summary><div class="relative flex max-h-64 w-full flex-wrap gap-2 overflow-auto rounded-xl border border-border bg-surface p-3 shadow-xl">{topics.map(t=><button data-topic={t}>{t}</button>)}</div></details>
+   </div>
+   <div class="flex items-center justify-between py-6 text-sm"><span role="status" class="font-mono text-muted">{articles.length} articles</span><button data-reset type="button" class="cursor-pointer text-primary underline underline-offset-4">Reset</button></div>
+   <div data-list class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {articles.map((p,i)=><article class="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-[#14242d] text-white" data-date={p.date.getTime()} data-title={p.title} data-topics={p.categories.join('|')} data-alias={p.alternateTitle}>
+     <a href={p.url} class="group flex flex-1 flex-col">
+      <Diagram index={i}/>
+      <div class="flex flex-1 flex-col gap-5 p-6">
+       <div class="flex justify-between gap-3 font-mono text-xs tracking-wider uppercase text-[#96d6c6]"><span>{p.categories[0]||'General'}</span><time class="shrink-0 text-[#c6dad7]" datetime={p.date.toISOString()}>{formatDate(p.date)}</time></div>
+       <h2 class="font-sans text-xl font-medium leading-snug group-hover:text-[#96d6c6]">{p.title} <ArrowUpRight className="inline" size={17}/></h2>
+       <p class="line-clamp-2 text-sm text-[#c6dad7]">{p.description}</p>
       </div>
-    </div>
-  </section>
-</BaseLayout>
+     </a>
+     <div class="flex flex-wrap items-center gap-3 px-6 pb-6 text-xs text-[#c6dad7]"><img src="/kunal-studio.webp" alt="" class="size-7 rounded-lg object-cover object-top"/>Kunal Das
+     {p.alternate&&<a class="hover:underline" href={p.alternate}>Medium ↗</a>}
+     <a class="ml-auto hover:underline" href={'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(new URL(p.url,Astro.site).href)}>Share on LinkedIn ↗</a></div>
+    </article>)}
+   </div>
+   <p hidden class="rounded-2xl bg-surface-2 p-8 text-center">No matching articles. Try another search or reset the filters.</p>
+  </blog-library>
+ </section>
+</Page>
+<style>
+ h1,h2{font-family:var(--font-sans)}
+ label{min-width:0;font-size:.85rem;font-weight:500}
+ select,input{display:block;width:100%;margin-top:.4rem;background:var(--bg);border:1px solid var(--border);border-radius:.75rem;height:3rem;font-size:1rem;font-weight:400;padding-right:.6rem}
+ select{padding-left:.7rem}
+ [data-topic]{cursor:pointer;border:1px solid var(--border);border-radius:99px;padding:.45rem .9rem;font-size:.85rem;background:var(--surface);box-shadow:0 3px 10px #14242d09}
+ [data-topic]:hover,[data-topic][aria-pressed=true]{background:#14635e;color:white}
+ article[hidden]{display:none}
+</style>
+<script>
+class BlogLibrary extends HTMLElement{
+ connectedCallback(){
+  this.closest("section")!.addEventListener('click',e=>{
+    const link=(e.target as Element).closest<HTMLAnchorElement>('a[href^="https:"]');
+    if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    const popup=window.open('about:blank','_blank','popup,width=850,height=780');
+    if(popup){e.preventDefault();popup.opener=null;popup.location.replace(link.href)}
+  });
+  const input=this.querySelector('input')!;
+  const topic=this.querySelector<HTMLSelectElement>('[name=topic]')!;
+  const sort=this.querySelector<HTMLSelectElement>('[name=sort]')!;
+  const list=this.querySelector<HTMLElement>('[data-list]')!;
+  const rows=Array.from(list.querySelectorAll('article'));
+  const params=new URLSearchParams(location.search);
+  input.value=params.get('q')??'';
+  for(const select of [topic,sort]){
+   const value=params.get(select.name);
+   if(value&&Array.from(select.options).some(o=>o.value===value))select.value=value;
+  }
+  const tokens=(s:string)=>s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const search=rows.map(row=>({row,terms:tokens(row.textContent+' '+(row.dataset.alias??'')+' '+row.dataset.topics)}));
+  const update=()=>{
+    for(const b of this.querySelectorAll<HTMLButtonElement>('[data-topic]')) b.setAttribute('aria-pressed',String(b.dataset.topic===topic.value));
+    this.querySelector('summary')!.textContent=topic.value||'More topics';
+    const words=tokens(input.value);
+    let count=0;
+    for(const {row,terms} of search){
+     row.hidden=!!(topic.value&&!row.dataset.topics?.split('|').includes(topic.value))||!words.every(w=>terms.some(term=>term.includes(w)));
+     if(!row.hidden)count++;
+    }
+    this.querySelector('[role=status]')!.textContent=count+(count===1?' article':' articles');
+    this.querySelector<HTMLElement>(':scope > p')!.hidden=count!==0;
+    const url=new URL(location.href);
+    for(const [k,v] of [['q',input.value],['topic',topic.value],['sort',sort.value==='newest'?'':sort.value]]){
+      if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);
+    }
+    if(url.href!==location.href)history.replaceState(history.state,'',url);
+  };
+  const reorder=()=>{
+   rows.sort((a,b)=>{
+    const date=Number(b.dataset.date)-Number(a.dataset.date);
+    const alpha=a.dataset.title!.localeCompare(b.dataset.title!,'en');
+    return sort.value==='az'?alpha:sort.value==='za'?-alpha:sort.value==='oldest'?-date:date;
+   });
+   list.append(...rows);update();
+  };
+  input.oninput=topic.onchange=update;
+  sort.onchange=reorder;
+  this.querySelector<HTMLButtonElement>('[data-reset]')!.onclick=()=>{input.value=topic.value='';sort.value='newest';reorder();input.focus()};
+  for(const button of this.querySelectorAll<HTMLButtonElement>('[data-topic]'))button.onclick=()=>{topic.value=button.dataset.topic!;update();this.querySelector('details')!.open=false};
+  reorder();
+ }
+}
+if(!customElements.get('blog-library'))customElements.define('blog-library',BlogLibrary);
+</script>

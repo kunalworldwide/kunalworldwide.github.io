@@ -3,7 +3,7 @@ title: "Cost Estimation for Infrastructure: A Complete Guide"
 description: "Learn how to effectively estimate and manage infrastructure costs using tools like Infracost"
 date: 2023-03-07
 categories: [Infrastructure, Cost Management, DevOps, Cloud]
-image: "https://miro.medium.com/v2/resize:fit:700/1*CjGEdkxtCmDqcuMmCvS8PA.png"
+image: "/posts/assets/infrastructure-cost-estimation-14cf14baeb.png"
 ---
 
 ## What is Cost Estimation?

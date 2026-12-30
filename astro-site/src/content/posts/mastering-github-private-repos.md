@@ -3,7 +3,7 @@ title: "Mastering Private Repositories in Enterprise with GitHub"
 description: "A comprehensive guide to effectively managing private repositories in enterprise environments using GitHub"
 date: 2023-07-19
 categories: [GitHub, Version Control, Enterprise, DevOps]
-image: "https://miro.medium.com/v2/resize:fit:700/1*o_r7JdrqQTcB0kkb3AF1UA.jpeg"
+image: "/posts/assets/mastering-github-private-repos-6114fb10d0.jpeg"
 ---
 
 In the modern era of software development, understanding how to effectively use tools like GitHub is crucial. This guide focuses on working with private repositories in an enterprise setting.

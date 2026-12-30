@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Modern from './hero/Hero.astro';
+import Original from './hero/OriginalHero.astro';
+const Hero = Astro.props.classic ? Original : Modern;
+import Button from '../components/ui/Button.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import TalkCard from '../components/talks/TalkCard.astro';
+import { experience } from '../data/experience';
+import { communities } from '../data/communities';
+import {blogArticles} from '../lib/blog';
+import { formatDate } from '../lib/format';
+
+const [talks, posts] = await Promise.all([getCollection('talks'), blogArticles()]);
+const sortedTalks = talks.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const nextTalk = [...talks].sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf()).find((talk) => talk.data.date.valueOf() >= Date.now());
+const latestTalk = sortedTalks[0];
+import PhotoIndex from './community/PhotoIndex';
+import {gallery} from '../data/gallery';
+import {getImage} from 'astro:assets';
+const moments=await Promise.all(([
+ [5,'Meetup crews','The people who keep local groups going.'],
+ [3,'Hands-on sessions','Working through a live demo, one question at a time.'],
+ [7,'Community gatherings','Meeting other engineers between sessions.'],
+ [12,'Group photos','The last tradition before we pack up.'],
+] as const).map(async ([i,title,note])=>({title,note,src:(await getImage({src:gallery[i].image,width:880,format:'webp'})).src})));
+const picks=['ai-agents-workshop-blr','building-with-kimchi-kubeauto-day-japan-2026','gitops-your-costs-automated-finops-argo-workflows'];
+const highlights=picks.flatMap(id=>talks.filter(t=>t.id===id&&t.id!==(nextTalk??latestTalk)?.id));
+const reading=posts.slice(0,4);
+const currentRole = experience.find((item) => item.current) ?? experience[0];
+---
+<Page title="Home" description="Kunal Das: Staff Developer Advocate at kimchi.dev by CAST AI. Kubernetes, cost-aware AI infrastructure, conference talks, workshops and technical writing from Bengaluru.">
+  <Hero talkCount={talks.length} />
+
+  <section class="home-band">
+    <div class="container-site grid gap-8 py-10 md:grid-cols-2 lg:grid-cols-3">
+      <div>
+        <p class="eyebrow text-xs uppercase tracking-widest text-primary">Now</p>
+        <h2 class="mt-2 text-2xl font-medium">{currentRole.role}</h2>
+        <p class="mt-1 text-sm text-muted">{currentRole.company} · {currentRole.location}</p>
+      </div>
+      <div>
+        <p class="eyebrow text-xs uppercase tracking-widest text-primary">{nextTalk ? 'Up next' : 'Latest session'}</p>
+        <a href={`/talks/${(nextTalk ?? latestTalk).id}/`} class="mt-2 block text-2xl font-medium leading-snug hover:text-primary">{(nextTalk ?? latestTalk).data.title}</a>
+        <p class="mt-1 text-sm text-muted">{formatDate((nextTalk ?? latestTalk).data.date)} · {(nextTalk ?? latestTalk).data.location}</p>
+      </div>
+      <div class="grid grid-cols-3 gap-2 [overflow-wrap:anywhere]">
+        <div><p class="font-display text-3xl sm:text-4xl text-primary">{talks.length}</p><p class="mt-1 text-xs text-muted">sessions</p></div>
+        <div><p class="font-display text-3xl sm:text-4xl text-primary">{communities.length}</p><p class="mt-1 text-xs text-muted">communities</p></div>
+        <div><p class="font-display text-3xl sm:text-4xl text-primary">2017</p><p class="mt-1 text-xs text-muted">started in tech</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site py-16 md:py-24">
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+      <SectionHeader eyebrow="Selected sessions" title="Talks and workshops" />
+      <Button href="/talks/" variant="ghost">All sessions</Button>
+    </div>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {highlights.map(talk=><TalkCard talk={talk}/>)}
+    </div>
+  </section>
+
+  <section class="home-band">
+    <div class="container-site grid gap-8 py-16 md:py-24 lg:grid-cols-[1fr_2fr]">
+      <div><SectionHeader eyebrow="Blog" title="Latest articles" description="Guides to the cloud tools I use and the problems I run into."/>
+      <Button href="/posts/" variant="ghost">All articles</Button></div>
+      <div>{reading.map((item,i)=><a href={item.url} class="group flex items-baseline gap-4 border-t border-border py-5 md:gap-7">
+        <span class="font-mono text-xs text-muted">0{i+1}</span>
+        <div class="flex-1"><p class="mb-2 font-mono text-xs text-muted">{formatDate(item.date)}</p><h3 class="text-xl leading-snug group-hover:text-primary md:text-2xl">{item.title}</h3></div>
+        <span aria-hidden="true">→</span>
+      </a>)}</div>
+    </div>
+  </section>
+
+  <section class="container-site border-b border-border py-16 md:py-24">
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-5">
+      <SectionHeader eyebrow="Community" title="The fastest way to learn is with people." description={`I help organise ${communities.length} groups and conferences in the global cloud-native community. Here are a few moments from the community album.`}/>
+      <Button href="/communities/" variant="ghost">Meet the groups</Button>
+    </div>
+    <PhotoIndex items={moments} client:visible />
+  </section>
+
+  <section class="container-site py-20 md:py-24">
+    <div class="reveal flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-xs uppercase tracking-widest text-primary">Have something in mind?</p>
+        <h2 class="mt-3 text-4xl font-medium md:text-5xl">Bring the hard problem.</h2>
+        <p class="mt-4 text-muted">Cloud architecture, Kubernetes, inference cost governance, or a talk for your community.</p>
+      </div>
+      <Button href="/contact/" variant="accent">Get in touch</Button>
+    </div>
+  </section>
+</Page>
+<style is:global>
+main:has(.studio){background:radial-gradient(color-mix(in srgb,var(--fg-muted) 12%,transparent) .8px, transparent 1px) center top/24px 24px,radial-gradient(ellipse at 90% 35%,#77c8b614,transparent 46%),radial-gradient(ellipse at 10% 74%,#b6a3ec12,transparent 42%)}
+.home-band{background:linear-gradient(transparent,color-mix(in srgb,var(--surface-2) 50%,transparent),transparent)}
+</style>

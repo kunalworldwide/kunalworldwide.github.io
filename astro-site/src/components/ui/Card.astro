@@ -1,0 +1,10 @@
+---
+interface Props { href?: string; external?: boolean; class?: string; }
+const { href, external = false, class: className = '' } = Astro.props;
+const classes = `block rounded-2xl border border-border bg-surface p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)] ${className}`;
+---
+{href ? (
+  <a href={href} class={classes} {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}><slot /></a>
+) : (
+  <div class={classes}><slot /></div>
+)}

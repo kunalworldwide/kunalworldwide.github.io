@@ -3,7 +3,7 @@ title: "Seamless Integration and Deployment of Azure Data Factory using Azure De
 description: "Learn how to implement CI/CD for Azure Data Factory using Azure DevOps, including source control integration and automated deployments"
 date: 2023-11-03
 categories: [Azure, DevOps, Data Factory, CI/CD]
-image: "https://miro.medium.com/v2/resize:fit:700/1*z3Maq-fWswhWLoPDNva7fA.gif"
+image: "/posts/assets/seamless-data-factory-deployment-1cebee3f54.gif"
 ---
 
 ## Introduction

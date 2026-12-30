@@ -1,0 +1,94 @@
+<div class="torch" aria-hidden="true">
+  <div class="lamp">
+    <div class="soft"><div class="beam"></div></div>
+    <canvas class="torch-model" hidden></canvas>
+    <svg viewBox="0 0 185 68" width="185" height="68">
+      <defs>
+        <linearGradient id="torch-metal" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#101927"/><stop offset=".22" stop-color="#627089"/><stop offset=".37" stop-color="#303a4b"/><stop offset=".76" stop-color="#070e1e"/><stop offset="1" stop-color="#263650"/>
+        </linearGradient>
+        <pattern id="torch-grip" width="6" height="48" patternUnits="userSpaceOnUse"><path d="M1 0V48" stroke="black" stroke-width="2" opacity=".6"/></pattern>
+      </defs>
+      <g fill="url(#torch-metal)">
+        <rect x="36" y="15" width="144" height="38" rx="10"/>
+        <path d="M9 4H29L58 15V53L29 64H9Z"/>
+        <rect x="77" y="13" width="82" height="42" rx="5"/>
+      </g>
+      <path d="M12 4H28L47 12V56L28 64H12Z" fill="url(#torch-grip)"/>
+      <rect x="81" y="13" width="76" height="42" fill="url(#torch-grip)"/>
+      <ellipse cx="10" cy="34" rx="7" ry="30" fill="#ffefbc" stroke="#ebaa40" stroke-width="3"/>
+      <ellipse cx="63" cy="17" rx="8" ry="4" fill="#0a1021"/><ellipse cx="63" cy="16" rx="5" ry="2" fill="#cefbe7"/>
+      <ellipse cx="176" cy="34" rx="7" ry="17" fill="#121c2b" stroke="#415268" stroke-width="2"/>
+    </svg>
+  </div>
+</div>
+<style is:global>
+html.dark.eclipse{--bg:#06090e;--surface:#101620;--surface-2:#0c1119;--border:#323945}
+.torch{display:none;position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none;--tx:50vw;--ty:45vh;--reach:clamp(115px,15vw,260px)}
+.eclipse .torch{display:block;background:radial-gradient(circle at var(--tx) var(--ty),#ffe6a724,transparent 95px,#03060a55 170px,#03060adb 310px)}
+.eclipse .studio::before{opacity:.12}
+.eclipse .studio{background:var(--bg)}
+.eclipse studio-tools canvas{visibility:hidden}
+.lamp{position:absolute;left:var(--tx);top:var(--ty);transform:rotate(var(--angle,32deg));transform-origin:0 0}
+.lamp svg{position:absolute;top:-34px;left:calc(var(--reach) - 9px);filter:drop-shadow(0 8px 9px #0008)}
+.soft{filter:blur(12px)}
+.beam{position:absolute;left:-110px;top:-145px;width:calc(var(--reach) + 121px);height:290px;background:linear-gradient(90deg,transparent,#ffe4a521 35%,#ffe5a769 80%,#fff3c4da);clip-path:polygon(0 0,100% 41%,100% 59%,0 100%);mask-image:linear-gradient(90deg,transparent,#000 65%)}
+.eclipse:has(:focus-visible) .torch{display:none}
+@media(max-width:700px){.lamp{scale:.6}.eclipse .torch{background:radial-gradient(circle at var(--tx) var(--ty),#ffe9b51a,transparent 65px,#03060abc 240px)}}
+@media(forced-colors:active){.torch{display:none!important}}
+</style>
+<style is:global>
+.torch-model{position:absolute;width:240px;height:120px;left:calc(var(--reach) - 28px);top:-60px;filter:drop-shadow(0 10px 9px #0009)}
+.torch-model:not([hidden])+svg{display:none}
+</style>
+<script>
+import type {flashlight} from './flashlight';
+let model:ReturnType<typeof flashlight>|undefined;
+let frame=0,previous=0,angle=.58,x=innerWidth*.5,y=innerHeight*.45,tx=x,ty=y;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const root=document.documentElement;
+const active=()=>root.classList.contains('eclipse');
+function draw(now:number){
+ frame=0;
+ const torch=document.querySelector<HTMLElement>('.torch');
+ if(!torch||!active())return;
+ const dt=Math.min(60,now-previous);previous=now;
+ const smooth=reduced.matches?1:1-Math.exp(-dt/48);
+ x+=(tx-x)*smooth;y+=(ty-y)*smooth;
+ // Aim the handle toward open space. At the centre keep a small downward bias.
+ const dx=innerWidth*.5-x,dy=innerHeight*.54-y;
+ const target=Math.atan2(dy+Math.exp(-Math.hypot(dx,dy)/140)*95,dx);
+ const delta=Math.atan2(Math.sin(target-angle),Math.cos(target-angle));
+ angle+=delta*(reduced.matches?1:1-Math.exp(-dt/170));
+ torch.style.setProperty('--tx',x+'px');
+ torch.style.setProperty('--ty',y+'px');
+ torch.style.setProperty('--angle',angle+'rad');
+ model?.render(.34+.18*Math.cos(angle)+Math.min(.16,Math.abs(delta)*.08));
+ if(Math.hypot(tx-x,ty-y)>.15||Math.abs(delta)>.002)start();
+}
+function start(){if(!frame)frame=requestAnimationFrame(draw)}
+function aim(e:PointerEvent){
+ if(!active()||e.clientY<64)return;
+ tx=e.clientX;ty=e.clientY;start();
+}
+let generation=0;
+async function setup(){
+ const id=++generation;
+ model?.dispose();model=undefined;
+ const canvas=document.querySelector<HTMLCanvasElement>('.torch-model');
+ if(!canvas)return;
+ canvas.hidden=true;
+ if(!active())return;
+ start();
+ try{
+ const {flashlight}=await import('./flashlight');
+ if(id!==generation||!canvas.isConnected)return;
+ model=flashlight(canvas);
+ canvas.hidden=false;start();
+ }catch{ /* The inline illustration remains usable without WebGL. */ }
+}
+document.addEventListener('pointermove',aim);
+document.addEventListener('pointerdown',aim);
+document.addEventListener('astro:page-load',setup);
+new MutationObserver(setup).observe(root,{attributeFilter:['class']});
+</script>

@@ -3,7 +3,7 @@ title: "Mastering Kubernetes: Essential Cluster Management Tools"
 description: "A deep dive into the must-know cluster management tools for Kubernetes DevOps engineers"
 date: 2023-08-25
 categories: [Kubernetes, DevOps, Cloud Native, Tools]
-image: "https://miro.medium.com/v2/resize:fit:608/1*XwnKb_efOFg5HtGeGjIGjg.png"
+image: "/posts/assets/kubernetes-cluster-management-tools-478595a787.png"
 ---
 
 Kubernetes has revolutionized the world of container orchestration. As its popularity grows, so does the ecosystem around it. Here are some of the most promising cluster management tools.

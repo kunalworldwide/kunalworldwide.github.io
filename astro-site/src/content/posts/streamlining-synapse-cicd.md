@@ -3,7 +3,7 @@ title: "Streamlining Synapse CI/CD & Dedicated SQL Pool with Azure DevOps"
 description: "A comprehensive guide to implementing CI/CD for Azure Synapse Analytics and SQL pools using Azure DevOps"
 date: 2023-02-23
 categories: [Azure, DevOps, Synapse, CI/CD]
-image: "https://miro.medium.com/v2/resize:fit:700/0*CoufxbMwN_U4G5CV"
+image: "/posts/assets/streamlining-synapse-cicd-d7721f4ded.jpeg"
 ---
 
 It is crucial to have a simplified and effective process for developing, testing, and implementing solutions as data and analytics become more important for enterprises.
