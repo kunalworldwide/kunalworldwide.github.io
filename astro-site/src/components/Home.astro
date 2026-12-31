@@ -1,9 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Page from '../layouts/Page.astro';
-import Modern from './hero/Hero.astro';
-import Original from './hero/OriginalHero.astro';
-const Hero = Astro.props.classic ? Original : Modern;
+import Hero from './hero/Hero.astro';
 import Button from '../components/ui/Button.astro';
 import SectionHeader from '../components/ui/SectionHeader.astro';
 import TalkCard from '../components/talks/TalkCard.astro';
